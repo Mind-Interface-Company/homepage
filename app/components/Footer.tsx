@@ -1,31 +1,35 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
-    <footer className="bg-navy border-t border-white/10 py-12 px-6">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="flex flex-col items-center md:items-start gap-1">
-          <div className="flex items-center gap-1.5">
-            <span className="font-display font-bold text-lg tracking-widest uppercase text-white">
-              Mind
-            </span>
-            <span className="text-tangerine font-bold text-lg">·</span>
-            <span className="font-display font-bold text-lg tracking-widest uppercase text-white">
-              Interface
-            </span>
-          </div>
-          <p className="text-white/40 text-sm">Turning thought into communication.</p>
+    <footer className="bg-inverse text-ink-inverse">
+      <div className="page grid gap-12 py-16 md:grid-cols-[2fr_1fr_1fr]">
+        <div>
+          <p className="flex items-center gap-2.5 font-bold">
+            <span className="h-3.5 w-3.5 rounded-full bg-accent" aria-hidden="true" />
+            Mind Interface Company
+          </p>
+          <p className="mt-4 max-w-sm text-muted-inverse">
+            Non-invasive brain–computer interfaces, designed in Singapore.
+          </p>
+          <p className="mt-6">
+            <a href="mailto:jackie@mindinterface.co" className="underline underline-offset-4">
+              jackie@mindinterface.co
+            </a>
+          </p>
         </div>
-
-        <div className="flex items-center gap-6 text-white/40 text-sm">
-          <a href="#" className="hover:text-white/70 transition-colors">
-            Privacy Policy
-          </a>
-          <a href="#about" className="hover:text-white/70 transition-colors">
-            About
-          </a>
-          <a href="#team" className="hover:text-white/70 transition-colors">
-            Team
-          </a>
-          <span>© 2026 Mind Interface Company.</span>
+        <nav aria-label="Footer">
+          <ul className="grid gap-1">
+            <li><Link href="/technology" className="flex min-h-target items-center hover:underline">Technology</Link></li>
+            <li><Link href="/team" className="flex min-h-target items-center hover:underline">Team</Link></li>
+            <li><Link href="/early-access" className="flex min-h-target items-center hover:underline">Early access</Link></li>
+          </ul>
+        </nav>
+        <div className="text-small text-muted-inverse md:text-right">
+          <Link href="/privacy" className="flex min-h-target items-center hover:underline md:justify-end">
+            Privacy
+          </Link>
+          <p className="mt-2">© {new Date().getFullYear()} Mind Interface Company</p>
         </div>
       </div>
     </footer>

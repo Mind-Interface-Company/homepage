@@ -3,26 +3,26 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    @apply bg-ivory text-navy antialiased;
-  }
-
-  *:focus-visible {
-    @apply outline-none ring-2 ring-tangerine ring-offset-2 ring-offset-navy;
-  }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-surface text-ink font-sans text-body antialiased; }
+  :focus-visible { outline: 3px solid #ff4f00; outline-offset: 3px; }
+  ::selection { background: #d3e3de; }
 }
 
-@layer utilities {
-  .halftone {
-    background-image: radial-gradient(circle, #FF6B35 1px, transparent 1px);
-    background-size: 20px 20px;
+@layer components {
+  .page { @apply mx-auto max-w-page px-4 sm:px-8 lg:px-12; }
+  .section { @apply py-16 md:py-24; }
+  .btn {
+    @apply inline-flex min-h-target items-center justify-center gap-2 rounded-full border-[1.5px] border-transparent px-6
+      text-body font-bold tracking-[-0.01em] no-underline transition-colors;
   }
+  .btn-primary { @apply btn bg-accent text-ink; }
+  .btn-primary:hover { background: #e84800; }
+  .btn-secondary { @apply btn border-line-strong text-ink hover:bg-raised; }
+  .btn-quiet { @apply inline-flex min-h-target items-center font-bold underline underline-offset-4; }
+  .photo { filter: saturate(0.9) contrast(1.05); }
+}
 
-  .font-display {
-    font-family: var(--font-space-grotesk), var(--font-inter), system-ui, sans-serif;
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

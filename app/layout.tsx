@@ -1,40 +1,53 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Schibsted_Grotesk, Fragment_Mono } from "next/font/google";
+import Nav from "./components/Nav";
+import Footer from "./components/Footer";
 import "./globals.css";
 
-const inter = Inter({
+const sans = Schibsted_Grotesk({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "700"],
+  variable: "--font-sans",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const mono = Fragment_Mono({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  weight: ["700"],
+  weight: "400",
+  variable: "--font-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Mind Interface Company — A Voice For The Voiceless.",
+  metadataBase: new URL("https://mindinterface.co"),
+  title: {
+    default: "Mind Interface Company",
+    template: "%s · Mind Interface Company",
+  },
   description:
-    "Non-invasive, EEG-based technology that lets people with locked-in syndrome, ALS, and other conditions that block speech and movement turn their thoughts into text — no surgery required.",
+    "A non-invasive EEG headset and decoder that turn brain signals into commands for everyday technology. No surgery. Starting with ALS.",
   openGraph: {
     title: "Mind Interface Company",
     description:
-      "Non-invasive brain-computer interfaces that turn thought into communication.",
+      "Control and communicate with your mind. No surgery. Starting with ALS.",
     siteName: "Mind Interface Company",
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <body className="bg-ivory text-navy antialiased">{children}</body>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-surface focus:p-3"
+        >
+          Skip to content
+        </a>
+        <Nav />
+        <main id="main">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }
