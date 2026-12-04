@@ -47,14 +47,9 @@ export default function HeroVideo() {
         {playing ? "Pause" : "Play"}
       </button>
       </div>
-      <figcaption className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-data text-muted">
-        <span className="inline-flex items-center gap-2 text-ink">
-          <span className="h-[9px] w-[9px] rounded-full bg-accent" aria-hidden="true" />
-          Real time
-        </span>
-        <span>Imagined left and right hand</span>
-        <span>Dry electrodes</span>
-        <span>No hands, no eyes</span>
+      <figcaption className="mt-3 max-w-md text-small text-muted">
+        A Saturday night at home. The dot goes left or right when Jackie imagines moving a left
+        or right hand. It lands about 73% of the time.
       </figcaption>
     </figure>
   );

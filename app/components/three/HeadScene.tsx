@@ -109,7 +109,6 @@ export default function HeadScene() {
       });
 
       const rot = { x: VIEW.look[0], y: VIEW.look[1] };
-      let cycle = 0;
       return {
         scene,
         camera,
@@ -119,22 +118,15 @@ export default function HeadScene() {
           camera.updateProjectionMatrix();
         },
         update: (t, dt) => {
-          if (!s.picked) {
-            cycle += dt;
-            if (cycle > 5) {
-              cycle = 0;
-              setMode((v) => (v === "look" ? "imagine" : "look"));
-            }
-          }
           const [tx, ty] = VIEW[s.mode];
           const k = 1 - Math.exp(-dt * 2.2);
           rot.x += (tx - rot.x) * k;
-          rot.y += (ty + s.drag + Math.sin(t * 0.4) * 0.12 - rot.y) * k;
+          rot.y += (ty + s.drag - rot.y) * k;
           head.rotation.set(rot.x, rot.y, 0);
           discs.forEach((disc, name) => {
             const on = ACTIVE[s.mode].includes(name);
             (disc.userData.fill as THREE.MeshBasicMaterial).color.setHex(on ? C.accent : C.white);
-            const target = on ? 1.25 + 0.12 * Math.sin(t * 5) : 1;
+            const target = on ? 1.3 : 1;
             disc.scale.setScalar(disc.scale.x + (target - disc.scale.x) * k * 2);
           });
         },
@@ -173,13 +165,17 @@ export default function HeadScene() {
         aria-label="A head wearing a 16-electrode headset. The electrodes used for the selected mode are highlighted in orange."
       />
       <div>
-        <h2 className="text-display">Every thought is a signal.</h2>
-        <p className="mt-4 text-body-l text-muted">We read it from the scalp. No surgery.</p>
+        <h2 className="text-h1">What the headset picks up</h2>
+        <p className="mt-4 max-w-md text-body-l text-muted">
+          Sixteen electrodes rest on the scalp. Nothing is implanted. The headset listens for two
+          things you can do on purpose, and you can drag the head around to see where each one
+          comes from.
+        </p>
         <div className="mt-8 grid gap-3" role="group" aria-label="Choose a signal">
           {(
             [
-              ["look", "Look to select", "Your visual cortex echoes the target you look at."],
-              ["imagine", "Imagine to steer", "Imagining a hand movement shifts your motor cortex."],
+              ["look", "Look to select", "Four lights flicker at different speeds. The back of your brain copies the rhythm of the one you look at."],
+              ["imagine", "Imagine to steer", "Imagine squeezing your left hand and the right side of your brain changes its rhythm. No muscle moves."],
             ] as [Mode, string, string][]
           ).map(([v, label, body]) => (
             <button
