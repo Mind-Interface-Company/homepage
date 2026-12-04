@@ -59,8 +59,8 @@ export default function HomePage() {
             <div className="border-t border-line-strong py-6">
               <dt className="text-h1">Getting around</dt>
               <dd className="mt-2 max-w-md text-body-l text-muted">
-                A wheelchair driven by thought, built with the Muscular Dystrophy Association
-                Singapore for 2027.
+                A kit that fits the wheelchair you already own and lets you drive it with your
+                brain. The Muscular Dystrophy Association Singapore is our design partner.
               </dd>
             </div>
             <div className="border-t border-line py-6">
