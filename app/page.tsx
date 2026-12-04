@@ -1,127 +1,86 @@
+import Image from "next/image";
 import Link from "next/link";
 import HeroVideo from "./components/HeroVideo";
-import Film from "./components/Film";
-import HeadScene from "./components/three/HeadScene";
+import People from "./components/People";
+
+function Arrow() {
+  return (
+    <svg viewBox="0 0 14 10" className="h-2.5 w-3.5" aria-hidden="true">
+      <path d="M0 5h12M8 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
 
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="page grid items-center gap-10 pb-16 pt-10 md:grid-cols-[1fr_1.1fr] md:gap-16 md:pb-20 md:pt-16">
-        <div>
+      {/* Hero: headline block and edge-to-edge video */}
+      <section className="grid bg-inverse text-ink-inverse md:min-h-[calc(100svh-72px)] md:grid-cols-2">
+        <div className="order-2 flex flex-col justify-end px-4 py-12 sm:px-8 md:order-1 md:px-12 md:py-16 lg:pl-[max(3rem,calc((100vw-76rem)/2+3rem))]">
           <h1 className="text-display">Thought to text and motion</h1>
-          <p className="mt-6 text-[1.75rem] leading-9 tracking-[-0.01em] text-muted">Still in control</p>
-          <Link href="/early-access" className="btn-primary mt-10">
-            Register interest
-          </Link>
-        </div>
-        <HeroVideo />
-      </section>
-
-      {/* Kai Ming */}
-      <section className="border-t border-line">
-        <div className="page grid gap-10 py-16 md:grid-cols-[1.5fr_1fr] md:gap-14 md:py-24">
-          <Film
-            id="82kYwre3HnM"
-            title="She lost the ability to paint. Then a robot read her brain"
-            poster="/images/kai-ming-stage.jpg"
-            alt="Kai Ming on stage at AI Engineer Singapore in her wheelchair, beside a robot arm at an easel"
-          />
+          <p className="mt-5 text-[1.75rem] leading-9 tracking-[-0.01em] text-muted-inverse">Still in control</p>
           <div>
-            <h2 className="text-h1">Kai Ming painted again</h2>
-            <div className="mt-6 grid gap-4 text-body-l">
-              <p>
-                Kai Ming Ng grew up painting with her sister and her grandfather. Ehlers-Danlos
-                syndrome slowly took the dexterity from her hands, and holding a brush became too
-                hard.
-              </p>
-              <p>
-                In April, at AI Engineer Singapore, she sat on stage at Victoria Concert Hall wearing an EEG
-                headband. A robot arm built by Justin Baird at Tesseract.art held the brush. Our
-                job was the part in between: reading her attention and turning it into strokes.
-              </p>
-              <p>She finished the canvas with a heart.</p>
-            </div>
+            <Link href="/early-access" className="btn-primary mt-10">
+              Register interest <Arrow />
+            </Link>
           </div>
         </div>
+        <div className="order-1 md:order-2">
+          <HeroVideo />
+        </div>
       </section>
 
-      {/* Sofia */}
-      <section className="bg-raised">
-        <div className="page grid gap-6 py-14 md:grid-cols-[1fr_2fr] md:gap-14 md:py-16">
-          <h2 className="text-h2">Then Sofia</h2>
-          <p className="max-w-2xl text-body-l">
-            Sofia is a child with H-ABC, a rare condition that takes away much of the movement
-            you need to paint. In October she made a picture with her focus and her blinks, read
-            by a Neeuro headband, using the same robot arm. Her face lit up the whole time.
+      {/* Statement */}
+      <section className="page grid gap-8 py-20 md:grid-cols-2 md:gap-16 md:py-28">
+        <h2 className="max-w-md text-h1">Brain–computer interfaces you wear, for people who cannot move or speak</h2>
+        <div className="grid max-w-lg gap-4 text-body-l">
+          <p>
+            Our headset reads brain signals from the scalp and turns them into actions. People
+            have used it to paint with a robot arm and to drive a rover, without moving a muscle.
+          </p>
+          <p>
+            We are building it in Singapore with the Muscular Dystrophy Association. Next is a
+            wheelchair its members can drive by thought.
           </p>
         </div>
       </section>
 
-      {/* The maze */}
-      <section className="page py-16 md:py-24">
-        <div className="grid gap-10 md:grid-cols-[1fr_1.2fr] md:gap-16">
-          <h2 className="text-display">Maze today, FPS tomorrow</h2>
-          <div className="grid gap-5 text-body-l">
-            <p>
-              A member of the Muscular Dystrophy Association Singapore told us what he really
-              wants from this technology. He wants to play Call of Duty, and Rust.
-            </p>
-            <p>
-              In September our team won a hackathon by driving a rover with nothing but a look:
-              four flickering targets on a screen, an EEG headset, and the right one picked 94%
-              of the time from a two-second glance. A few days later we went back to see him. A
-              rover seemed like the wrong thing to bring, so we threw together a maze.
-            </p>
-            <p>
-              It was embarrassingly simple. He steered a cursor through it with his eyes and his
-              brain, and nothing else.
-            </p>
-            <p className="text-muted">
-              A maze is a long way from a first-person shooter. We are working up to it.
-            </p>
-          </div>
-        </div>
+      {/* People */}
+      <section className="page pb-20 md:pb-28">
+        <h2 className="mb-10 text-h1">Meet the first people to use it</h2>
+        <People />
       </section>
 
-      {/* How it reads you */}
-      <section className="border-t border-line">
-        <div className="page py-16 md:py-20">
-          <HeadScene />
-        </div>
-      </section>
-
-      {/* Wheelchair */}
-      <section className="border-t border-line">
-        <div className="page grid gap-10 py-16 md:grid-cols-[1.2fr_1fr] md:gap-16 md:py-24">
-          <div>
-            <h2 className="text-h1">Next, a wheelchair</h2>
-            <p className="mt-6 max-w-xl text-body-l">
-              MDAS asked us for one thing: a wheelchair its members can drive without their
-              hands. We are building it with them for 2027. You pick a direction by imagining
-              it. The chair’s own sensors watch for obstacles, and it stops unless told to move.
-            </p>
-          </div>
-          <blockquote className="self-end border-l-0">
-            <p className="text-h2">
-              “I considered my demo to be a half flop (as all demos are wont to be), [but] there
-              was a palpable sense of wonder and excitement in the air.”
-            </p>
-            <footer className="mt-3 text-muted">Jackie, after our first show-and-tell at MDAS</footer>
-          </blockquote>
-        </div>
-      </section>
-
-      {/* Register */}
-      <section className="bg-raised">
-        <div className="page flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between md:py-16">
-          <p className="max-w-2xl text-h2">
-            If you live with ALS, MND or muscular dystrophy in Singapore, or care for someone who
-            does, tell us a little about yourself and we will be in touch.
-          </p>
-          <Link href="/early-access" className="btn-secondary shrink-0 bg-surface">
-            Register interest
-          </Link>
+      {/* Audiences */}
+      <section className="page pb-20 md:pb-28">
+        <h2 className="mb-10 text-h1">First users wanted</h2>
+        <div className="grid gap-6 md:grid-cols-2">
+          {[
+            {
+              href: "/early-access",
+              img: "/images/kai-ming-stage.jpg",
+              alt: "Kai Ming on stage beside a robot arm at an easel",
+              title: "Patients and caregivers",
+              link: "Register interest",
+            },
+            {
+              href: "/technology",
+              img: "/images/headset.jpg",
+              alt: "The 16-electrode EEG headset on a table",
+              title: "Clinicians and engineers",
+              link: "Explore our technology",
+            },
+          ].map((t) => (
+            <Link key={t.title} href={t.href} className="group block">
+              <div className="relative aspect-[3/2] overflow-hidden bg-raised">
+                <Image src={t.img} alt={t.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="photo object-cover" />
+              </div>
+              <h3 className="mt-5 text-h2">{t.title}</h3>
+              <p className="mt-2 inline-flex items-center gap-2 group-hover:underline group-hover:underline-offset-4">
+                {t.link} <Arrow />
+              </p>
+            </Link>
+          ))}
         </div>
       </section>
     </>
