@@ -2,7 +2,6 @@ import Link from "next/link";
 import HeroVideo from "./components/HeroVideo";
 import HeadScene from "./components/three/HeadScene";
 import DevicesScene from "./components/three/DevicesScene";
-import BoardScene from "./components/three/BoardScene";
 
 const ladder = [
   { when: "Today", what: "A cursor. A rover. A robot arm that paints.", proof: "73% live · 94% in 2 s" },
@@ -71,23 +70,6 @@ export default function HomePage() {
             </li>
           ))}
         </ol>
-      </section>
-
-      {/* Open hardware */}
-      <section className="border-t border-line">
-        <div className="page grid items-center gap-8 py-16 md:grid-cols-[1fr_1.1fr] md:gap-12 md:py-24">
-          <div>
-            <blockquote>
-              <p className="text-h1">“The future is already here. It’s just not evenly distributed.”</p>
-              <footer className="mt-3 text-muted">William Gibson</footer>
-            </blockquote>
-            <p className="mt-10 text-[clamp(1.5rem,3vw,2.25rem)] font-bold leading-[1.15] tracking-[-0.02em]">
-              So we are opening it up. A brain–computer interface board at a tenth of the price, and
-              a chip smaller than a grain of sand.
-            </p>
-          </div>
-          <BoardScene />
-        </div>
       </section>
 
       {/* Close */}
