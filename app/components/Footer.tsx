@@ -20,9 +20,9 @@ export default function Footer() {
         </div>
         <nav aria-label="Footer">
           <ul className="grid gap-1">
-            <li><Link href="/technology" className="flex min-h-target items-center hover:underline">Technology</Link></li>
-            <li><Link href="/team" className="flex min-h-target items-center hover:underline">Team</Link></li>
-            <li><Link href="/early-access" className="flex min-h-target items-center hover:underline">Early access</Link></li>
+            <li><Link href="/technology" className="flex min-h-target items-center hover:underline">How it works</Link></li>
+            <li><Link href="/team" className="flex min-h-target items-center hover:underline">About</Link></li>
+            <li><Link href="/early-access" className="flex min-h-target items-center hover:underline">Register interest</Link></li>
           </ul>
         </nav>
         <div className="text-small text-muted-inverse md:text-right">

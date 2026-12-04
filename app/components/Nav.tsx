@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const links = [
-  { href: "/technology", label: "Technology" },
-  { href: "/team", label: "Team" },
+  { href: "/technology", label: "How it works" },
+  { href: "/team", label: "About" },
 ];
 
 export default function Nav() {
@@ -54,7 +54,7 @@ export default function Nav() {
           })}
           <li className="mt-2 md:ml-2 md:mt-0">
             <Link href="/early-access" className="btn-secondary w-full md:w-auto">
-              Early access
+              Register interest
             </Link>
           </li>
         </ul>

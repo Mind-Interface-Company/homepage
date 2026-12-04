@@ -1,235 +1,162 @@
-import Image from "next/image";
 import Link from "next/link";
-import EEGField from "./components/EEGField";
-import Trace from "./components/Trace";
+import HeroVideo from "./components/HeroVideo";
+import StageChart from "./components/StageChart";
+import SystemDiagram from "./components/SystemDiagram";
 
-const alternatives = [
-  { name: "Eye tracking", gap: "Fades as the disease progresses." },
-  { name: "Switches", gap: "Slow, and need a working muscle." },
-  { name: "Implants", gap: "Need brain surgery." },
-];
-
-const roadmap = [
+const progress = [
   {
-    when: "Today",
-    what: "Assistive control",
-    detail: "Brain-signal commands for people who have lost hand control: select on screen, steer a device.",
+    when: "Dec 2026",
+    what: "An open EEG amplifier chip, smaller than a grain of sand",
+    detail: "161 × 226 microns, designed with Tiny Tapeout. Every transistor is public.",
+    figure: "Simulated",
   },
   {
-    when: "Next",
-    what: "Imagined speech",
-    detail: "A small vocabulary of imagined words, decoded on our own headset. In research now.",
+    when: "Dec 2026",
+    what: "Open EEG boards rebuilt with parts you can buy today",
+    detail: "A tenth of the price of today's retail boards. First batch on its way.",
+    figure: "~US$500",
   },
   {
-    when: "Later",
-    what: "The mind as a keyboard",
-    detail: "Hands-free input for any device, for anyone.",
-  },
-];
-
-const faqs = [
-  {
-    q: "Does it involve surgery?",
-    a: "No. The headset rests on the head and reads brain activity through the scalp. Nothing is implanted.",
+    when: "Oct 2026",
+    what: "A cursor steered left and right by imagined movement",
+    detail: "Decoded live on dry electrodes, outside a lab.",
+    figure: "73%",
+    href: "https://www.linkedin.com/posts/jackietanyen_what-does-one-do-on-a-saturday-night-work-activity-7519799445538983936-rbqn",
   },
   {
-    q: "Can it read my thoughts?",
-    a: "No. It responds only to things you deliberately do, like looking at an option on screen or imagining a movement. It cannot read private thoughts.",
+    when: "Sep 2026",
+    what: "A rover driven by looking at flickering targets",
+    detail: "Four electrodes, a two-second window, no training for the user. First of 39 teams.",
+    figure: "94%",
+    href: "https://jackietanyen.com/apps/neuromech",
   },
   {
-    q: "Can I use it now?",
-    a: "Not yet. We are running user trials with the Muscular Dystrophy Association Singapore. Join early access and we will contact you when pilots open.",
-  },
-  {
-    q: "Who is it for first?",
-    a: "People with ALS, muscular dystrophy and similar conditions who are losing hand control or speech, and the people who care for them.",
+    when: "May 2026",
+    what: "A robot arm painting on stage, guided by brain signals",
+    detail: "Live at AI Engineer Singapore with Tesseract.art, then at SuperAI.",
+    figure: "Live",
+    href: "https://digiconasia.net/news/brain-controlled-art-and-bci-the-future-of-creativity-and-accessibility",
   },
 ];
 
 export default function HomePage() {
   return (
     <>
-      {/* Hero: the name, one headline, one sentence, one orange action, the product */}
-      <section className="page grid items-center gap-10 pb-16 pt-12 md:grid-cols-[1.1fr_1fr] md:gap-12 md:pb-24 md:pt-20">
+      {/* Hero */}
+      <section className="page grid items-center gap-10 pb-16 pt-10 md:grid-cols-[1fr_1.1fr] md:gap-16 md:pb-24 md:pt-16">
         <div>
-          <h1 className="text-display">Control and communicate with your mind.</h1>
-          <p className="mt-6 max-w-xl text-body-l text-muted">
-            We build a non-invasive EEG headset and decoder that turn brain signals into
-            commands for everyday technology. No surgery. Starting with ALS.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Link href="/early-access" className="btn-primary">
-              Join early access
-            </Link>
-            <Link href="/technology" className="btn-quiet">
+          <h1 className="text-display">Thought to text and motion</h1>
+          <p className="mt-6 text-[1.75rem] leading-9 tracking-[-0.01em] text-muted">Still in control</p>
+          <Link href="/early-access" className="btn-primary mt-10">
+            Register interest
+          </Link>
+        </div>
+        <HeroVideo />
+      </section>
+
+      {/* One method that lasts */}
+      <section className="border-t border-line">
+        <div className="page grid gap-12 py-16 md:grid-cols-[1fr_1.4fr] md:items-center md:py-24">
+          <div>
+            <h2 className="text-h1">One method that lasts.</h2>
+            <p className="mt-6 max-w-md text-body-l text-muted">
+              ALS takes movement in stages, and each tool stops working along the way. Every loss
+              means a new device, a new assessment and time without a voice. Brain signals are
+              the one input the disease leaves alone.
+            </p>
+            <Link href="/technology" className="btn-quiet mt-4">
               How it works
             </Link>
           </div>
+          <StageChart />
         </div>
-        <EEGField className="aspect-[4/3] rounded-md md:aspect-[5/4]">
-          {/* The orange disc stands in for the product until a product photo exists */}
-          <div
-            className="absolute -right-[12%] top-1/2 aspect-square w-[72%] -translate-y-1/2 rounded-full bg-accent"
-            role="img"
-            aria-label="The Mind Interface headset, shown as an orange disc"
-          />
-        </EEGField>
       </section>
 
-      {/* The problem: half-bleed photo, claim on the other half */}
-      <section className="grid border-t border-line md:grid-cols-2">
-        <div className="relative min-h-[360px] md:min-h-[640px]">
-          <Image
-            src="/images/mdas-visit.jpg"
-            alt="Jackie with members of the Muscular Dystrophy Association Singapore during user research"
-            fill
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="photo object-cover"
-          />
+      {/* Works with what you own */}
+      <section className="border-t border-line bg-raised">
+        <div className="page py-16 md:py-24">
+          <div className="grid gap-6 md:grid-cols-2 md:items-end">
+            <h2 className="text-h1">It runs the equipment you already own.</h2>
+            <p className="max-w-lg text-body-l text-muted">
+              To a call bell, a speech device or a power wheelchair, Mind Interface looks like
+              the switch that is already plugged in. Nothing to replace, nothing to relearn.
+            </p>
+          </div>
+          <div className="mt-12 [&_.bg-raised]:bg-surface">
+            <SystemDiagram />
+          </div>
         </div>
-        <div className="flex flex-col justify-center px-4 py-16 sm:px-8 md:px-12 lg:px-16">
-          <h2 className="text-h1">ALS takes the hands first, then the voice.</h2>
-          <p className="mt-6 max-w-lg text-body-l text-muted">
-            People with ALS and muscular dystrophy keep a clear mind while their muscles fail.
-            The tools they rely on fail with them.
-          </p>
-          <dl className="mt-10 max-w-lg">
-            {alternatives.map((a) => (
-              <div key={a.name} className="grid grid-cols-[9rem_1fr] gap-4 border-t border-line py-4">
-                <dt className="font-bold">{a.name}</dt>
-                <dd className="text-muted">{a.gap}</dd>
-              </div>
+      </section>
+
+      {/* Progress */}
+      <section className="border-t border-line">
+        <div className="page py-16 md:py-24">
+          <h2 className="text-h1">What we have shown so far.</h2>
+          <ol className="mt-10 border-t border-line-strong">
+            {progress.map((p) => (
+              <li
+                key={p.what}
+                className="grid gap-x-8 gap-y-1 border-b border-line py-6 md:grid-cols-[7rem_1fr_11rem] md:items-baseline"
+              >
+                <span className="font-mono text-data text-muted">{p.when}</span>
+                <div>
+                  <h3 className="text-h2">
+                    {p.href ? (
+                      <a href={p.href} className="underline decoration-line underline-offset-4 hover:decoration-ink">
+                        {p.what}
+                      </a>
+                    ) : (
+                      p.what
+                    )}
+                  </h3>
+                  <p className="mt-1 max-w-2xl text-muted">{p.detail}</p>
+                </div>
+                <span className="font-mono text-[1.625rem] leading-none tracking-[-0.03em] md:text-right">
+                  {p.figure}
+                </span>
+              </li>
             ))}
-            <div className="grid grid-cols-[9rem_1fr] gap-4 border-t border-line-strong py-4">
-              <dt className="font-bold">Mind Interface</dt>
-              <dd>No surgery. No movement needed.</dd>
-            </div>
-          </dl>
+            <li className="grid gap-x-8 gap-y-1 py-6 md:grid-cols-[7rem_1fr_11rem] md:items-baseline">
+              <span className="font-mono text-data text-accent-ink">2027</span>
+              <div>
+                <h3 className="text-h2">A brain-controlled wheelchair</h3>
+                <p className="mt-1 max-w-2xl text-muted">
+                  The Muscular Dystrophy Association Singapore asked us to build it. We are
+                  building it with its members.
+                </p>
+              </div>
+              <span className="font-mono text-[1.625rem] leading-none tracking-[-0.03em] md:text-right">Next</span>
+            </li>
+          </ol>
         </div>
       </section>
 
-      {/* Works today */}
-      <section className="section border-t border-line">
-        <div className="page grid gap-12 md:grid-cols-[1fr_1.15fr] md:items-center">
-          <div>
-            <h2 className="text-h1">It works today: brain signals in, commands out.</h2>
-            <div className="mt-8 grid gap-6">
-              <div>
-                <h3 className="text-h2">Look to select</h3>
-                <p className="mt-2 max-w-md text-muted">
-                  Options on screen flicker at different rates. Look at the one you want and
-                  the headset picks up that rhythm in your visual cortex.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-h2">Imagine to steer</h3>
-                <p className="mt-2 max-w-md text-muted">
-                  Imagine moving your left or right hand. The decoder turns that intention into
-                  a direction, with no muscle movement at all.
-                </p>
-              </div>
-            </div>
-            <Link href="/technology" className="btn-secondary mt-10">
-              Read about the technology
+      {/* Routes */}
+      <section className="border-t border-line">
+        <div className="page grid gap-4 py-16 md:grid-cols-3 md:py-24">
+          <div className="rounded-md bg-inverse p-8 text-ink-inverse md:col-span-2 md:row-span-2 md:p-12">
+            <h2 className="text-h1">Living with ALS, MND or muscular dystrophy?</h2>
+            <p className="mt-4 max-w-xl text-body-l text-muted-inverse">
+              We build this with the people who will use it. Tell us about you, or the person
+              you care for, and we will come to you.
+            </p>
+            <Link href="/early-access" className="btn mt-8 border-ink-inverse text-ink-inverse hover:bg-inverse-raised">
+              Register interest
             </Link>
           </div>
-          <Trace decoded="Left" />
-        </div>
-      </section>
-
-      {/* Photo band: the live demo */}
-      <section className="bg-inverse text-ink-inverse">
-        <div className="relative aspect-[16/9] w-full md:aspect-[21/9]">
-          <Image
-            src="/images/demo-stage.jpg"
-            alt="Live demo on stage at AI Engineer Singapore: a robot arm painting a canvas, controlled by brain signals from a user in a wheelchair"
-            fill
-            sizes="100vw"
-            className="photo object-cover"
-          />
-        </div>
-        <div className="page grid gap-6 py-12 md:grid-cols-[1fr_1fr] md:py-16">
-          <h2 className="text-h1">Shown live on stage at AI Engineer Singapore.</h2>
-          <p className="text-body-l text-muted-inverse">
-            A robot arm painted on canvas, steered only by brain signals. Next, with the
-            Muscular Dystrophy Association Singapore, we are piloting a brain-controlled
-            wheelchair.
-          </p>
-        </div>
-      </section>
-
-      {/* Roadmap */}
-      <section className="section">
-        <div className="page">
-          <h2 className="max-w-3xl text-h1">Start with ALS. End with everyone.</h2>
-          <dl className="mt-12">
-            {roadmap.map((r) => (
-              <div
-                key={r.when}
-                className="grid gap-2 border-t border-line py-6 md:grid-cols-[10rem_18rem_1fr] md:gap-8"
-              >
-                <dt className="text-muted">{r.when}</dt>
-                <dd className="text-h2">{r.what}</dd>
-                <dd className="max-w-xl text-muted">{r.detail}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* Paths for each audience */}
-      <section className="section border-t border-line">
-        <div className="page grid gap-12 md:grid-cols-[1fr_2fr]">
-          <h2 className="text-h1">Where you come in.</h2>
-          <div className="grid gap-8 md:grid-cols-2">
-            <div className="rounded-md bg-raised p-8 md:col-span-2">
-              <h3 className="text-h2">People living with ALS, and their families</h3>
-              <p className="mt-3 max-w-xl text-muted">
-                Our first users help shape the product. Tell us about your situation and we will
-                contact you when pilots open.
-              </p>
-              <Link href="/early-access" className="btn-quiet mt-4">
-                Sign up for early access
-              </Link>
-            </div>
-            <div>
-              <h3 className="text-h2">Clinicians and researchers</h3>
-              <p className="mt-3 text-muted">
-                We are looking for care organisations and hospitals to run trials with.
-              </p>
-              <a href="mailto:jackie@mindinterface.co?subject=Clinical%20partnership" className="btn-quiet mt-2">
-                Discuss a pilot
-              </a>
-            </div>
-            <div>
-              <h3 className="text-h2">Investors and partners</h3>
-              <p className="mt-3 text-muted">
-                We own our decoder software, EEG dataset and headset design.
-              </p>
-              <Link href="/team" className="btn-quiet mt-2">
-                Meet the team
-              </Link>
-            </div>
+          <div className="rounded-md bg-raised p-8">
+            <h2 className="text-h2">Clinicians and therapists</h2>
+            <p className="mt-2 text-muted">Run a pilot with your patients.</p>
+            <a href="mailto:jackie@mindinterface.co?subject=Clinical%20pilot" className="btn-quiet mt-2">
+              Talk to us
+            </a>
           </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="section border-t border-line">
-        <div className="page grid gap-12 md:grid-cols-[1fr_2fr]">
-          <h2 className="text-h1">Questions people ask.</h2>
-          <div>
-            {faqs.map((f) => (
-              <details key={f.q} className="group border-t border-line">
-                <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 text-h2 [&::-webkit-details-marker]:hidden">
-                  {f.q}
-                  <span className="text-muted transition-transform group-open:rotate-45" aria-hidden="true">
-                    +
-                  </span>
-                </summary>
-                <p className="max-w-2xl pb-6 text-body-l text-muted">{f.a}</p>
-              </details>
-            ))}
+          <div className="rounded-md bg-raised p-8">
+            <h2 className="text-h2">Researchers and builders</h2>
+            <p className="mt-2 text-muted">Open boards and an open chip are coming.</p>
+            <a href="mailto:jackie@mindinterface.co?subject=Open%20hardware" className="btn-quiet mt-2">
+              Get first access
+            </a>
           </div>
         </div>
       </section>

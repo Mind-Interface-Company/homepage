@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import PageHeader from "../components/PageHeader";
 
 export const metadata: Metadata = {
@@ -11,19 +10,16 @@ const people = [
   {
     name: "Jackie Tan Yen",
     role: "Co-founder and CEO",
-    photo: "/images/team-jackie.jpg",
     bio: "Jackie is a four-time founder with two exits and holds a PhD in data science and biology from Nanyang Technological University. Jackie was an Associate Professor in NTU's Biomedical Data Science Program from 2020 to 2024 before founding Mind Interface Company.",
   },
   {
     name: "Eason Chow",
     role: "Co-founder, design",
-    photo: "/images/team-eason.jpg",
     bio: "Eason designs the headset. Eason was previously at Dyson and has won a Red Dot design award.",
   },
   {
     name: "Prof Guan Cuntai",
     role: "Technical advisor",
-    photo: "/images/team-guan.jpg",
     bio: "Prof Guan is an IEEE Fellow and one of the pioneers of brain–computer interface research.",
   },
 ];
@@ -40,11 +36,8 @@ export default function TeamPage() {
           {people.map((p, i) => (
             <li
               key={p.name}
-              className={`grid items-center gap-8 py-12 md:grid-cols-[14rem_1fr] md:gap-16 ${i ? "border-t border-line" : ""}`}
+              className={`py-12 ${i ? "border-t border-line" : ""}`}
             >
-              <div className="relative aspect-square w-40 overflow-hidden rounded-full bg-raised md:w-56">
-                <Image src={p.photo} alt={p.name} fill sizes="224px" className="photo object-cover object-top" />
-              </div>
               <div>
                 <h2 className="text-h1">{p.name}</h2>
                 <p className="mt-2 text-body-l text-muted">{p.role}</p>
