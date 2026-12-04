@@ -30,30 +30,53 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Statement */}
+      {/* What gets taken away */}
       <section className="page grid gap-8 py-20 md:grid-cols-2 md:gap-16 md:py-28">
-        <h2 className="max-w-md text-h1">Brain–computer interfaces you wear, for people who cannot move or speak</h2>
+        <h2 className="max-w-md text-h1">ALS takes the hands first, then the voice</h2>
         <div className="grid max-w-lg gap-4 text-body-l">
           <p>
-            Our headset reads brain signals from the scalp and turns them into actions. People
-            have used it to paint with a robot arm and to drive a rover, without moving a muscle.
+            The mind stays clear while the tools fail in turn. Switches need a working muscle.
+            Eye tracking fades as the disease moves on.
           </p>
           <p>
-            We are building it in Singapore with the Muscular Dystrophy Association. Next is a
-            wheelchair its members can drive by thought.
+            Our headset reads brain signals from the scalp, so it keeps working when hands and
+            eyes do not. There is no surgery.
           </p>
         </div>
       </section>
 
-      {/* People */}
+      {/* What has come back */}
       <section className="page pb-20 md:pb-28">
-        <h2 className="mb-10 text-h1">Meet the first people to use it</h2>
+        <h2 className="mb-10 text-h1">What has come back so far</h2>
         <People />
+      </section>
+
+      {/* What comes back next */}
+      <section className="border-t border-line">
+        <div className="page grid gap-8 py-20 md:grid-cols-2 md:gap-16 md:py-28">
+          <h2 className="text-h1">What comes back next</h2>
+          <dl>
+            <div className="border-t border-line-strong py-6">
+              <dt className="text-h1">Getting around</dt>
+              <dd className="mt-2 max-w-md text-body-l text-muted">
+                A wheelchair driven by thought, built with the Muscular Dystrophy Association
+                Singapore for 2027.
+              </dd>
+            </div>
+            <div className="border-t border-line py-6">
+              <dt className="text-h1">Words</dt>
+              <dd className="mt-2 max-w-md text-body-l text-muted">
+                Speech you say only in your head, decoded into text. This is what we are working
+                towards.
+              </dd>
+            </div>
+          </dl>
+        </div>
       </section>
 
       {/* Audiences */}
       <section className="page pb-20 md:pb-28">
-        <h2 className="mb-10 text-h1">First users wanted</h2>
+        <h2 className="mb-10 text-h1">Take part</h2>
         <div className="grid gap-6 md:grid-cols-2">
           {[
             {
@@ -68,7 +91,7 @@ export default function HomePage() {
               img: "/images/headset.jpg",
               alt: "The 16-electrode EEG headset on a table",
               title: "Clinicians and engineers",
-              link: "Explore our technology",
+              link: "See how it works",
             },
           ].map((t) => (
             <Link key={t.title} href={t.href} className="group block">

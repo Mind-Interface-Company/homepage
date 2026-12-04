@@ -9,6 +9,7 @@ type Slide = {
   film?: string;
   text: string;
   quote?: boolean;
+  back: string;
   name: string;
   detail: string;
 };
@@ -20,6 +21,7 @@ const slides: Slide[] = [
     film: "82kYwre3HnM",
     text: "It was the first time in a long time that I could participate directly in painting again",
     quote: true,
+    back: "A paintbrush",
     name: "Kai Ming",
     detail: "Ehlers-Danlos syndrome · Painted live on stage in April 2026",
   },
@@ -27,6 +29,7 @@ const slides: Slide[] = [
     image: "/images/sofia-painting.jpg",
     alt: "Sofia laughing in her wheelchair as a robot arm paints a swirl of colour on an easel",
     text: "A swirl of colour, chosen stroke by stroke and signed by Sofia",
+    back: "A way to make art",
     name: "Sofia",
     detail: "H-ABC leukodystrophy · First painted in August 2026",
   },
@@ -34,6 +37,7 @@ const slides: Slide[] = [
     image: "/images/rover.jpg",
     alt: "The rover on a table beside the EEG headset",
     text: "He wants to play Call of Duty. We started with a maze, steered by his eyes and his brain",
+    back: "A game",
     name: "An MDAS member",
     detail: "Muscular dystrophy · Steered a maze in September 2026",
   },
@@ -79,7 +83,8 @@ export default function People() {
           )}
         </div>
         <div>
-          <p className="text-[clamp(1.75rem,3.2vw,2.5rem)] font-bold leading-[1.12] tracking-[-0.02em]">
+          <h3 className="text-display">{s.back}</h3>
+          <p className="mt-6 text-[clamp(1.25rem,2vw,1.625rem)] font-bold leading-[1.25] tracking-[-0.01em]">
             {s.quote ? `“${s.text}”` : s.text}
           </p>
           <p className="mt-8 font-bold">{s.name}</p>
