@@ -2,12 +2,21 @@ import Link from "next/link";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import EegTraces from "./components/EegTraces";
+import DragScroll from "./components/DragScroll";
 import { DEPOSIT, KIT_NAME, PRICE } from "./kit";
 
 const updates = [
   { date: "Dec 2026", text: `${KIT_NAME} founding batch opens for reservations`, href: "/retrofitkit" },
   { date: "Dec 2026", text: "Accepted into the NVIDIA Inception programme", href: "#" },
   { date: "May 2026", text: "Live EEG demo at AI Engineer Singapore", href: "#" },
+];
+
+const demos = [
+  { src: "/demo-jasmine.mp4", poster: "/demo-jasmine.jpg", label: "Video: Jasmine painting with a robot arm controlled by EEG" },
+  { src: "/demo-sofia.mp4", poster: "/demo-sofia.jpg", label: "Video: Sofia drawing with a robot arm controlled by EEG at a public demo" },
+  { src: "/demo-ssvep.mp4", poster: "/demo-ssvep.jpg", label: "Video: Jackie driving a rover using SSVEP, with the rover and screen side by side" },
+  { src: "/demo-wheelchair.mp4", poster: "/demo-wheelchair.jpg", label: "Video: Jackie driving a miniature wheelchair with a forehead EEG band at a public demo" },
+  { src: "/demo-hebbian.mp4", poster: "/demo-hebbian.jpg", label: "Video: brain–computer interface and Hebbian RUA for human-in-the-loop teleoperation, with subtitles" },
 ];
 
 export default function HomePage() {
@@ -62,32 +71,23 @@ export default function HomePage() {
 
         <section id="demos" className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-20">
           <h2 className="mb-6 text-[28px] font-bold leading-[34px] tracking-[-0.015em]">See it working</h2>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {/* TODO: replace placeholders with video thumbnails and links */}
-            <video
-              src="/car.mp4"
-              poster="/car-poster.jpg"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-label="Video: driving a toy car on a track with an EEG headband at a public demo"
-              className="block aspect-video w-full rounded-xl bg-raised object-cover md:col-span-2"
-            />
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-1 md:gap-6">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/arm.jpg"
-                alt="A robot arm drawing on a canvas, controlled by EEG, at a public demo"
-                loading="lazy"
-                className="block aspect-video w-full rounded-xl object-cover"
+          <DragScroll className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-pl-5 gap-4 overflow-x-auto px-5 md:mx-0 md:scroll-pl-0 md:gap-6 md:px-0">
+            {demos.map((d) => (
+              <video
+                key={d.src}
+                src={d.src}
+                poster={d.poster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label={d.label}
+                draggable={false}
+                className="pointer-events-none block h-[400px] w-auto max-w-[85vw] flex-none snap-start rounded-xl bg-raised object-contain md:h-[520px]"
               />
-              <a href="#" aria-label="Video: first hands-free drive" className="block">
-                <div className="placeholder-media aspect-video">[Video: first hands-free drive]</div>
-              </a>
-            </div>
-          </div>
+            ))}
+          </DragScroll>
         </section>
 
         <section id="research" className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-20">
@@ -151,13 +151,6 @@ export default function HomePage() {
               </p>
               <a href="mailto:jackie@mindinterface.co?subject=Careers" className="link self-start">Careers</a>
             </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/team.jpg"
-              alt="Jackie wearing a 16-channel EEG headset beside a robot arm and laptop"
-              loading="lazy"
-              className="block aspect-[4/5] w-full min-w-0 rounded-xl object-cover md:max-w-[400px] md:flex-[0_1_400px]"
-            />
           </div>
         </section>
       </main>
