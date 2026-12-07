@@ -1,37 +1,25 @@
 import type { Config } from "tailwindcss";
 
+// Mind Interface Company design system tokens.
 const config: Config = {
-  content: [
-    "./app/**/*.{ts,tsx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        ivory: "#F5EFE0",
-        tangerine: {
-          DEFAULT: "#FF6B35",
-          dark: "#E05520",
-        },
-        aqua: {
-          DEFAULT: "#00BCD4",
-          dark: "#0097A7",
-        },
-        canary: "#FFE135",
-        navy: "#0D1B2A",
-        "teal-deep": "#1C3A3A",
+        ink: "#18191a", // graphite-900: text, footer ground
+        muted: "#5a5d60", // grey-700: supporting text on white
+        raised: "#f2f3f3", // grey-50: panels
+        line: "#e3e4e5", // grey-100: hairlines
+        grey: { 300: "#c9ccce", 500: "#9aa0a4" },
+        graphite: { 800: "#232527" },
+        accent: { DEFAULT: "#ff4f00", ink: "#c23b00" }, // orange: function only
+        data: "#2e5f5b", // teal: data only
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        display: ["var(--font-space-grotesk)", "var(--font-inter)", "sans-serif"],
+        sans: ["var(--font-sans)", "Helvetica Neue", "Arial", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "Menlo", "monospace"],
       },
-      boxShadow: {
-        glow: "0 0 40px rgba(255, 107, 53, 0.15)",
-        "glow-aqua": "0 0 40px rgba(0, 188, 212, 0.15)",
-      },
-      backgroundImage: {
-        "hero-gradient":
-          "radial-gradient(ellipse 80% 60% at 70% 40%, rgba(0,188,212,0.08) 0%, transparent 60%), radial-gradient(ellipse 60% 80% at 30% 70%, rgba(255,107,53,0.06) 0%, transparent 60%)",
-      },
+      maxWidth: { site: "1200px" },
     },
   },
   plugins: [],
