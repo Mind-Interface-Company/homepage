@@ -2,6 +2,7 @@ import Link from "next/link";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import EegTraces from "./components/EegTraces";
+import DragScroll from "./components/DragScroll";
 import { DEPOSIT, KIT_NAME, PRICE } from "./kit";
 
 const updates = [
@@ -70,7 +71,7 @@ export default function HomePage() {
 
         <section id="demos" className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-20">
           <h2 className="mb-6 text-[28px] font-bold leading-[34px] tracking-[-0.015em]">See it working</h2>
-          <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-pl-5 gap-4 overflow-x-auto px-5 md:mx-0 md:scroll-pl-0 md:gap-6 md:px-0">
+          <DragScroll className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-pl-5 gap-4 overflow-x-auto px-5 md:mx-0 md:scroll-pl-0 md:gap-6 md:px-0">
             {demos.map((d) => (
               <video
                 key={d.src}
@@ -82,10 +83,11 @@ export default function HomePage() {
                 playsInline
                 preload="metadata"
                 aria-label={d.label}
-                className="block h-[400px] w-auto max-w-[85vw] flex-none snap-start rounded-xl bg-raised object-contain md:h-[520px]"
+                draggable={false}
+                className="pointer-events-none block h-[400px] w-auto max-w-[85vw] flex-none snap-start rounded-xl bg-raised object-contain md:h-[520px]"
               />
             ))}
-          </div>
+          </DragScroll>
         </section>
 
         <section id="research" className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-20">
