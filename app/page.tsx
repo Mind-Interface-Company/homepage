@@ -114,12 +114,8 @@ export default function HomePage() {
             <div className="flex min-w-0 max-w-[620px] flex-col gap-3">
               <h2 className="text-[28px] font-bold leading-[34px] tracking-[-0.015em]">How it works</h2>
               <p className="text-base leading-[26px]">
-                When you imagine moving your left or right hand, the brain rhythms over your motor areas change. A headset
-                picks this up through the scalp, with nothing implanted, and our decoders turn it into a command.
-              </p>
-              <p className="text-sm leading-[22px] text-muted">
-                Below is 16 seconds of a real recording from one of our sessions: three channels over the motor cortex,
-                filtered to the 8–30 Hz rhythms that change with imagined movement.
+                A headset reads your brain&rsquo;s electrical activity through the scalp, with nothing implanted. Our
+                decoders turn what you imagine, a word or a movement, into text or a command.
               </p>
             </div>
             <a href="mailto:jackie@mindinterface.co?subject=Research" className="link">Work with us on research</a>
