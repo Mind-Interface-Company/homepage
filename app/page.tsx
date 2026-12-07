@@ -43,7 +43,7 @@ export default function HomePage() {
             />
             <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-sm bg-ink px-2.5 py-1.5 text-[13px] leading-[18px] text-raised">
               <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-accent" />
-              Live, unedited
+              Real time
             </span>
           </div>
         </section>
