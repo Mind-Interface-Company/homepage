@@ -1,0 +1,248 @@
+import type { Metadata } from "next";
+import SiteHeader from "../components/SiteHeader";
+import SiteFooter from "../components/SiteFooter";
+import ReserveForm from "../components/ReserveForm";
+import { BATCH_SIZE, DEPOSIT, EEG_ADDON, KIT_NAME, PRICE, SHIPPING_WINDOW, UNITS_LEFT } from "../kit";
+
+export const metadata: Metadata = {
+  title: `${KIT_NAME} retrofit kit — Mind Interface Company`,
+  description: `Hands-free drive for anything with a joystick. Founding batch ${PRICE}, reserve with a ${DEPOSIT} refundable deposit.`,
+  openGraph: {
+    title: `${KIT_NAME}: hands-free drive for anything with a joystick`,
+    description: `Founding batch of ${BATCH_SIZE}. Reserve with a ${DEPOSIT} refundable deposit.`,
+  },
+};
+
+const safety = [
+  { title: "Obstacle braking", text: "Slows for people and objects, stops short of walls." },
+  { title: "Drop detection", text: "Spots kerbs, steps and edges ahead and won't drive off them." },
+  { title: "Stop button", text: "A physical button cuts drive instantly." },
+  { title: "Joystick override", text: "You or a companion can take over by hand at any time." },
+];
+
+const specs: [string, string][] = [
+  ["Control", `EMG band (included) or EEG band (+${EEG_ADDON})`],
+  ["Commands", "[e.g. forward, left, right, stop]"],
+  ["Sensing", "Lidar, cameras, ultrasound"],
+  ["Compatible with", "[Joystick types / chair models]"],
+  ["Installation", "Clamp-on, [time] minutes"],
+  ["Battery", "[Hours] per charge"],
+  ["Weight", "[Weight]"],
+  ["In the box", "Control band, joystick actuator, sensing module, charger, [mounts]"],
+];
+
+const faqs = [
+  {
+    q: "Will it fit mine?",
+    a: "It's designed for standard proportional joysticks. Tell us the make and model when you reserve and we'll confirm before you pay anything more.",
+  },
+  {
+    q: "EMG or EEG?",
+    a: `EMG is quicker to learn if you can make small muscle movements, and comes with the kit. EEG needs no movement and is a ${EEG_ADDON} add-on. You can add it later.`,
+  },
+  {
+    q: "What happens to my deposit?",
+    a: `${DEPOSIT} holds one of the ${BATCH_SIZE} founding-batch places. Ask for it back any time before your kit ships and you get all of it.`,
+  },
+  {
+    q: "Why is the founding batch cheaper?",
+    a: `The first ${BATCH_SIZE} owners help us shape the product, so we're pricing it close to what it costs us to build. Later batches will cost more.`,
+  },
+  { q: "Where do you ship?", a: "[Shipping regions]" },
+];
+
+function Feature({ title, text, media, reverse = false }: { title: string; text: string; media: string; reverse?: boolean }) {
+  return (
+    <div className={`flex flex-col gap-6 md:items-center md:gap-12 ${reverse ? "md:flex-row-reverse" : "md:flex-row"}`}>
+      <div role="img" aria-label={`Photo placeholder: ${media}`} className="aspect-[3/2] w-full rounded-xl bg-line md:flex-[1_1_480px]" />
+      <div className="flex flex-col gap-2.5 md:flex-[1_1_340px]">
+        <h3 className="text-[22px] font-bold leading-[28px] tracking-[-0.01em] md:text-2xl">{title}</h3>
+        <p className="text-base leading-[26px] text-muted">{text}</p>
+      </div>
+    </div>
+  );
+}
+
+export default function RetrofitKitPage() {
+  return (
+    <>
+      <SiteHeader showReserve={false} />
+
+      {/* Sticky sub-nav */}
+      <div className="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur-0">
+        <div className="mx-auto flex max-w-site items-center gap-4 px-5 py-1 md:px-8">
+          <span className="text-[15px] font-bold">{KIT_NAME}</span>
+          <nav aria-label="On this page" className="-mr-5 flex flex-1 overflow-x-auto md:mr-0 md:justify-end">
+            {[
+              ["#overview", "Overview"],
+              ["#safety", "Safety"],
+              ["#specs", "Specs"],
+              ["#faq", "FAQ"],
+            ].map(([href, label]) => (
+              <a key={href} href={href} className="inline-flex min-h-11 shrink-0 items-center px-2.5 text-sm text-muted">
+                {label}
+              </a>
+            ))}
+          </nav>
+          <a href="#reserve" className="hidden min-h-10 items-center rounded-full bg-accent px-[18px] text-sm font-bold text-ink md:inline-flex">
+            Reserve
+          </a>
+        </div>
+      </div>
+
+      <main className="pb-24 md:pb-0">
+        {/* Hero */}
+        <section id="overview" className="mx-auto flex max-w-site flex-col gap-8 px-5 pb-16 pt-6 md:flex-row md:items-center md:gap-14 md:px-8 md:pb-[72px] md:pt-10">
+          <div role="img" aria-label="Product photo placeholder: D1 fitted over a powered chair's joystick" className="placeholder-media aspect-[5/4] w-full md:min-w-0 md:flex-[1_1_560px]">
+            [Product photo: D1 on a chair, three-quarter view]
+          </div>
+          <div className="flex flex-col items-start gap-5 md:flex-[1_1_360px]">
+            <h1 className="text-[44px] font-bold leading-none tracking-[-0.03em] md:text-[56px]">{KIT_NAME}</h1>
+            <p className="text-[19px] leading-7">Hands-free drive for anything with a joystick.</p>
+            <div className="flex flex-col gap-0.5">
+              <div className="text-[26px] font-bold tracking-[-0.01em]">{PRICE}</div>
+              <p className="text-[15px] leading-[22px] text-muted">
+                Founding batch price, first {BATCH_SIZE} units only. <strong className="text-ink">{UNITS_LEFT} left.</strong>{" "}
+                Includes the EMG band; EEG band +{EEG_ADDON}.
+              </p>
+              <p className="text-[15px] leading-[22px] text-muted">Reserve now with a {DEPOSIT} deposit.</p>
+            </div>
+            <a href="#reserve" className="btn-primary w-full sm:w-auto">Reserve</a>
+            <ul className="flex w-full flex-col gap-2 border-t border-line pt-4 text-[15px]">
+              <li>Deposit fully refundable until your kit ships</li>
+              <li>Estimated shipping {SHIPPING_WINDOW}</li>
+              <li>Fits standard joysticks, no tools or rewiring</li>
+            </ul>
+            <p className="text-[13px] text-muted">{KIT_NAME} is not a medical device.¹</p>
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section className="bg-raised">
+          <div className="mx-auto flex max-w-site flex-col gap-12 px-5 py-16 md:gap-14 md:px-8 md:py-[72px]">
+            <div className="flex max-w-[640px] flex-col gap-3">
+              <h2 className="h2">Your joystick, without your hands</h2>
+              <p className="text-[17px] leading-[27px]">
+                Three parts work together: a band that reads your signals, an actuator that moves the joystick, and sensors that watch the way ahead.
+              </p>
+            </div>
+            <Feature
+              title="Steer with muscle or mind"
+              text="Choose the EMG band, which reads small muscle movements, or the EEG band, which reads brain signals and needs no movement at all. A short setup learns your signals."
+              media="control band being worn"
+            />
+            <Feature
+              title="Clips on. Nothing rewired."
+              text="The actuator clamps over the joystick you already have and moves it for you. Take it off and the joystick works exactly as before."
+              media="actuator clamped over a joystick"
+              reverse
+            />
+          </div>
+        </section>
+
+        {/* Safety */}
+        <section id="safety" className="mx-auto flex max-w-site flex-col gap-8 px-5 py-16 md:flex-row md:gap-14 md:px-8 md:py-[72px]">
+          <div className="flex flex-col gap-3 md:flex-[1_1_380px]">
+            <h2 className="h2">It brakes before you hit something</h2>
+            <p className="text-[17px] leading-[27px]">
+              Lidar, cameras and ultrasound check every command before it reaches the joystick. If the path isn&apos;t clear, the kit slows or stops, whatever the band asked for.²
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 md:flex-[1_1_520px]">
+            {safety.map((s) => (
+              <div key={s.title} className="border-t border-ink py-4">
+                <div className="text-base font-bold">{s.title}</div>
+                <div className="mt-1 text-[15px] leading-6 text-muted">{s.text}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Specs */}
+        <section id="specs" className="border-t border-line">
+          <div className="mx-auto flex max-w-site flex-col gap-8 px-5 py-16 md:flex-row md:gap-14 md:px-8 md:py-[72px]">
+            <div className="flex flex-col gap-3 md:flex-[1_1_280px]">
+              <h2 className="h2">Specs</h2>
+              <p className="text-[15px] leading-6 text-muted">Target specifications. They may change before shipping.³</p>
+            </div>
+            <div className="min-w-0 md:flex-[2_1_560px]">
+              <table className="w-full border-collapse text-[15px] leading-[22px]">
+                <tbody>
+                  {specs.map(([k, v], i) => (
+                    <tr key={k} className={`border-t border-line ${i === specs.length - 1 ? "border-b" : ""}`}>
+                      <th scope="row" className="w-[38%] py-3.5 pr-4 text-left align-top font-bold">{k}</th>
+                      <td className="py-3.5">{v}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="bg-raised">
+          <div className="mx-auto flex max-w-site flex-col gap-8 px-5 py-16 md:flex-row md:gap-14 md:px-8 md:py-[72px]">
+            <h2 className="h2 md:flex-[1_1_280px]">FAQ</h2>
+            <div className="min-w-0 border-b border-grey-300 md:flex-[2_1_560px]">
+              {faqs.map((f) => (
+                <details key={f.q} className="group border-t border-grey-300 py-1">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-bold [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <span aria-hidden="true" className="text-2xl font-normal transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="mb-4 text-base leading-[26px] text-muted">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Reserve */}
+        <section id="reserve" className="mx-auto flex max-w-site flex-col gap-8 px-5 py-16 md:flex-row md:gap-14 md:px-8 md:py-[72px]">
+          <div className="flex flex-col gap-3 md:flex-[1_1_380px]">
+            <h2 className="h2">Reserve a founding-batch kit</h2>
+            <p className="inline-flex items-center gap-2 text-[17px] font-bold">
+              <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-accent" />
+              {UNITS_LEFT} of {BATCH_SIZE} left
+            </p>
+            <p className="text-[17px] leading-[27px]">{DEPOSIT} holds your place. You pay the balance when your kit is ready to ship.</p>
+            <p className="text-[15px] leading-6 text-muted">
+              We&apos;ll confirm the final price before we charge the balance. If you don&apos;t accept it, we refund your deposit in full.
+            </p>
+          </div>
+          <div className="min-w-0 md:flex-[1_1_480px]">
+            <ReserveForm />
+          </div>
+        </section>
+
+        {/* Notes */}
+        <section className="mx-auto max-w-site px-5 pb-12 md:px-8">
+          <ol className="flex list-decimal flex-col gap-1.5 border-t border-line pl-[18px] pt-6 text-[13px] leading-5 text-muted">
+            <li>{KIT_NAME} is a consumer product. It is not a medical device and is not intended to diagnose, treat or prevent any condition.</li>
+            <li>Sensing has limits. It may not detect [e.g. glass, thin objects, some surfaces in heavy rain]. Stay aware of your surroundings.</li>
+            <li>
+              {KIT_NAME} is in development. Specifications and timing may change before shipping. Founding batch price {PRICE} (EEG band +{EEG_ADDON}),
+              limited to {BATCH_SIZE} units; we confirm the final price before charging the balance, and refund the deposit in full if you don&apos;t accept it.
+            </li>
+            <li>The {DEPOSIT} deposit is fully refundable on request until your kit ships. [Link to reservation terms]</li>
+          </ol>
+        </section>
+      </main>
+
+      {/* Mobile reserve bar */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white px-5 py-3 md:hidden">
+        <div className="flex items-center justify-between gap-4">
+          <div className="text-sm leading-5">
+            <div className="font-bold">{KIT_NAME} · {PRICE}</div>
+            <div className="text-muted">{UNITS_LEFT} of {BATCH_SIZE} left</div>
+          </div>
+          <a href="#reserve" className="btn-primary">Reserve for {DEPOSIT}</a>
+        </div>
+      </div>
+
+      <SiteFooter />
+    </>
+  );
+}
+
