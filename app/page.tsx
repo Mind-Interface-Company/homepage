@@ -11,11 +11,11 @@ const updates = [
 ];
 
 const demos = [
-  { src: "/demo-car-split.mp4", poster: "/demo-car-split.jpg", label: "Video: driving a robot car with an EEG headset, car and screen shown together" },
-  { src: "/demo-rua.mp4", poster: "/demo-rua.jpg", label: "Video: robot arms placing a wooden block into a crate, controlled with a brain–computer interface and an AI agent" },
-  { src: "/demo-studio.mp4", poster: "/demo-studio.jpg", label: "Video: a robot arm painting on canvas, controlled by EEG, in an artist studio" },
-  { src: "/demo-superai.mp4", poster: "/demo-superai.jpg", label: "Video: a robot arm drawing on a canvas, controlled by EEG, at a public demo" },
-  { src: "/car.mp4", poster: "/car-poster.jpg", label: "Video: driving a toy car on a track with an EEG headband at a public demo" },
+  { src: "/demo-jasmine.mp4", poster: "/demo-jasmine.jpg", label: "Video: Jasmine painting with a robot arm controlled by EEG" },
+  { src: "/demo-sofia.mp4", poster: "/demo-sofia.jpg", label: "Video: Sofia drawing with a robot arm controlled by EEG at a public demo" },
+  { src: "/demo-ssvep.mp4", poster: "/demo-ssvep.jpg", label: "Video: Jackie driving a rover using SSVEP, with the rover and screen side by side" },
+  { src: "/demo-wheelchair.mp4", poster: "/demo-wheelchair.jpg", label: "Video: Jackie driving a miniature wheelchair with a forehead EEG band at a public demo" },
+  { src: "/demo-hebbian.mp4", poster: "/demo-hebbian.jpg", label: "Video: brain–computer interface and Hebbian RUA for human-in-the-loop teleoperation, with subtitles" },
 ];
 
 export default function HomePage() {
@@ -70,21 +70,20 @@ export default function HomePage() {
 
         <section id="demos" className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-20">
           <h2 className="mb-6 text-[28px] font-bold leading-[34px] tracking-[-0.015em]">See it working</h2>
-          <div className="-mx-5 flex snap-x snap-mandatory scroll-pl-5 gap-4 overflow-x-auto px-5 pb-1 md:mx-0 md:scroll-pl-0 md:gap-6 md:px-0">
+          <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-pl-5 gap-4 overflow-x-auto px-5 md:mx-0 md:scroll-pl-0 md:gap-6 md:px-0">
             {demos.map((d) => (
-              <div key={d.src} className="w-[75%] shrink-0 snap-start sm:w-[45%] md:w-[30%]">
-                <video
-                  src={d.src}
-                  poster={d.poster}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  aria-label={d.label}
-                  className="block aspect-[2/3] w-full rounded-xl bg-raised object-cover"
-                />
-              </div>
+              <video
+                key={d.src}
+                src={d.src}
+                poster={d.poster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label={d.label}
+                className="block h-[400px] w-auto max-w-[85vw] flex-none snap-start rounded-xl bg-raised object-contain md:h-[520px]"
+              />
             ))}
           </div>
         </section>

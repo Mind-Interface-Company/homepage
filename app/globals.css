@@ -22,6 +22,15 @@
   }
 }
 
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @layer components {
   .btn-primary {
     @apply inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 text-base font-bold text-ink;
