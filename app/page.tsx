@@ -2,7 +2,7 @@ import Link from "next/link";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import EegTraces from "./components/EegTraces";
-import DragScroll from "./components/DragScroll";
+import DemoGallery, { type Demo } from "./components/DemoGallery";
 import { DEPOSIT, KIT_NAME, PRICE } from "./kit";
 
 const updates = [
@@ -11,12 +11,46 @@ const updates = [
   { date: "May 2026", text: "Live EEG demo at AI Engineer Singapore", href: "#" },
 ];
 
-const demos = [
-  { src: "/demo-jasmine.mp4", poster: "/demo-jasmine.jpg", label: "Video: Jasmine painting with a robot arm controlled by EEG" },
-  { src: "/demo-sofia.mp4", poster: "/demo-sofia.jpg", label: "Video: Sofia drawing with a robot arm controlled by EEG at a public demo" },
-  { src: "/demo-ssvep.mp4", poster: "/demo-ssvep.jpg", label: "Video: Jackie driving a rover using SSVEP, with the rover and screen side by side" },
-  { src: "/demo-wheelchair.mp4", poster: "/demo-wheelchair.jpg", label: "Video: Jackie driving a miniature wheelchair with a forehead EEG band at a public demo" },
-  { src: "/demo-hebbian.mp4", poster: "/demo-hebbian.jpg", label: "Video: brain–computer interface and Hebbian RUA for human-in-the-loop teleoperation, with subtitles" },
+const demos: Demo[] = [
+  {
+    src: "/demo-kaiming.mp4",
+    poster: "/demo-kaiming.jpg",
+    label: "Kai Ming painting with a robot arm guided by an EEG headband",
+    title: "Kai Ming paints with a robot arm",
+    body: "Kai Ming lives with Ehlers-Danlos syndrome, which makes joints stiff and painful. With Tesseract.art (now Enabling Alliance), we set up a robot arm that paints from Kai Ming's brain activity. A Muse 2 headband reads focus and relaxation to shape the strokes, and blinks and jaw clenches switch brushes.",
+    meta: "Tesseract.art studio, Singapore, May 2026. Shown at AI Engineer Singapore 2026.",
+  },
+  {
+    src: "/demo-superai.mp4",
+    poster: "/demo-superai.jpg",
+    label: "Visitors painting with a robot arm using an EEG headband at SuperAI",
+    title: "Visitors paint with their minds at SuperAI",
+    body: "We brought the same system to SuperAI so visitors could take turns painting with the robot arm, wearing the Muse 2 headband and watching each other's brain activity turn into brush strokes.",
+    meta: "SuperAI 2026, Marina Bay Sands, Singapore, June 2026.",
+  },
+  {
+    src: "/demo-ssvep.mp4",
+    poster: "/demo-ssvep.jpg",
+    label: "Jackie driving a rover with SSVEP, rover and screen side by side",
+    title: "Driving a rover by looking at it",
+    body: "The screen shows the rover's live camera feed with a flickering target for each direction. Looking at a target produces a matching rhythm in the visual cortex (SSVEP), which an 8-channel OpenBCI headset picks up and turns into a drive command. Built as NeuroMech for close-quarters operations, so the operator's hands stay free.",
+    meta: "Singapore Defense Tech Hackathon, September 2026. Winner of the two-day challenge.",
+  },
+  {
+    src: "/demo-wheelchair.mp4",
+    poster: "/demo-wheelchair.jpg",
+    label: "Jackie steering a miniature wheelchair with a forehead EEG band",
+    title: "Steering a mini wheelchair with focus",
+    body: "Wearing a Neeuro SenzeBand 2 on the forehead, Jackie drives a remote-controlled toddler mobility trainer just by concentrating. Built with SalvageGarden for SG Enable's festival.",
+    meta: "Enabling Lives Festival, Enabling Village, Singapore, November 2026.",
+  },
+  {
+    src: "/demo-hebbian.mp4",
+    poster: "/demo-hebbian.jpg",
+    label: "Brain–computer interface and Hebbian RUA for human-in-the-loop teleoperation, with subtitles",
+    title: "Two robot arms, one person in the loop",
+    body: "Our brain–computer interface paired with Hebbian Robotics' Robot Use Agent to control two robot arms. Watch the video: the subtitles walk through each step.",
+  },
 ];
 
 export default function HomePage() {
@@ -71,23 +105,7 @@ export default function HomePage() {
 
         <section id="demos" className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-20">
           <h2 className="mb-6 text-[28px] font-bold leading-[34px] tracking-[-0.015em]">See it working</h2>
-          <DragScroll className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-pl-5 gap-4 overflow-x-auto px-5 md:mx-0 md:scroll-pl-0 md:gap-6 md:px-0">
-            {demos.map((d) => (
-              <video
-                key={d.src}
-                src={d.src}
-                poster={d.poster}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label={d.label}
-                draggable={false}
-                className="pointer-events-none block h-[400px] w-auto max-w-[85vw] flex-none snap-start rounded-xl bg-raised object-contain md:h-[520px]"
-              />
-            ))}
-          </DragScroll>
+          <DemoGallery demos={demos} />
         </section>
 
         <section id="research" className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-20">
