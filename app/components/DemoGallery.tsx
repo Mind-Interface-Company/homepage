@@ -142,7 +142,7 @@ export default function DemoGallery({ demos }: { demos: Demo[] }) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="demo-title"
-            className="flex h-full w-full flex-col bg-white md:h-auto md:max-h-[90vh] md:max-w-[1040px] md:flex-row md:gap-10 md:rounded-xl md:p-6"
+            className="flex h-full w-full flex-col bg-white md:h-auto md:max-h-[90vh] md:w-[min(1200px,94vw)] md:flex-row md:gap-8 md:rounded-xl md:p-6"
           >
             {/* Phone: top bar */}
             <div className="flex items-center justify-between px-5 py-1 md:hidden">
@@ -154,6 +154,7 @@ export default function DemoGallery({ demos }: { demos: Demo[] }) {
               </button>
             </div>
 
+            <div className="flex flex-none items-center justify-center bg-raised md:min-w-0 md:flex-1 md:rounded-lg">
             <video
               key={d.src}
               src={d.src}
@@ -164,10 +165,11 @@ export default function DemoGallery({ demos }: { demos: Demo[] }) {
               playsInline
               controls
               aria-label={d.label}
-              className="block h-[55vh] w-full flex-none bg-raised object-contain md:h-[min(680px,80vh)] md:w-auto md:rounded-lg"
+              className="block h-[55vh] w-full object-contain md:h-auto md:max-h-[80vh] md:w-auto md:max-w-full md:rounded-lg"
             />
+            </div>
 
-            <div className="flex min-w-0 flex-1 flex-col gap-3 overflow-y-auto p-5 md:gap-4 md:p-0">
+            <div className="flex min-w-0 flex-1 flex-col gap-3 overflow-y-auto p-5 md:w-[340px] md:flex-none md:gap-4 md:p-1">
               <div className="hidden justify-end md:flex">
                 <button data-close type="button" onClick={close} className="min-h-12 px-3 text-base font-bold">
                   Close
@@ -180,13 +182,13 @@ export default function DemoGallery({ demos }: { demos: Demo[] }) {
               {d.meta && <p className="text-sm leading-[22px] text-muted md:text-[15px] md:leading-6">{d.meta}</p>}
 
               <div className="mt-auto flex items-center justify-between border-t border-line pt-1 md:pt-3">
-                <button type="button" onClick={() => step(-1)} className="min-h-12 px-2 text-base">
+                <button type="button" onClick={() => step(-1)} className="min-h-12 whitespace-nowrap px-2 text-base">
                   ← Previous
                 </button>
-                <span className="hidden font-mono text-[13px] text-muted md:inline">
+                <span className="hidden whitespace-nowrap font-mono text-[13px] text-muted md:inline">
                   {open + 1} / {demos.length}
                 </span>
-                <button type="button" onClick={() => step(1)} className="min-h-12 px-2 text-base">
+                <button type="button" onClick={() => step(1)} className="min-h-12 whitespace-nowrap px-2 text-base">
                   Next →
                 </button>
               </div>
