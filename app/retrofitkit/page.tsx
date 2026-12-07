@@ -66,7 +66,7 @@ function Feature({ title, text, media, reverse = false }: { title: string; text:
 export default function RetrofitKitPage() {
   return (
     <>
-      <SiteHeader showReserve={false} />
+      <SiteHeader showContact={false} />
 
       {/* Sticky sub-nav */}
       <div className="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur-0">

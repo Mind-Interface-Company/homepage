@@ -2,7 +2,7 @@ import Link from "next/link";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import EegTraces from "./components/EegTraces";
-import { BATCH_SIZE, DEPOSIT, KIT_NAME, PRICE, UNITS_LEFT } from "./kit";
+import { DEPOSIT, KIT_NAME, PRICE } from "./kit";
 
 const updates = [
   { date: "Dec 2026", text: `${KIT_NAME} founding batch opens for reservations`, href: "/retrofitkit" },
@@ -13,9 +13,6 @@ const updates = [
 export default function HomePage() {
   return (
     <>
-      <Link href="/retrofitkit" className="block bg-ink px-4 py-2.5 text-center text-sm text-raised">
-        {KIT_NAME} founding batch: {UNITS_LEFT} of {BATCH_SIZE} left. Reserve for {DEPOSIT} →
-      </Link>
       <SiteHeader />
 
       <main>
@@ -25,42 +22,35 @@ export default function HomePage() {
           </h1>
           <div className="flex flex-[1_1_340px] flex-col items-start gap-5">
             <p className="text-lg leading-7">
-              Non-invasive brain and muscle interfaces that let you control everyday technology without using your hands.
+              We build non-invasive brain–computer interfaces so people can communicate and control technology by thinking. No surgery.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/retrofitkit" className="btn-primary">Meet the {KIT_NAME} retrofit kit</Link>
-              <Link href="#demos" className="link px-3">Watch the demos</Link>
+              <Link href="#demos" className="btn-primary">Watch the demos</Link>
+              <Link href="#vision" className="link px-3">What we&apos;re building</Link>
             </div>
           </div>
         </section>
 
         <div className="mx-auto max-w-site px-5 md:px-8">
-          {/* TODO: replace with a muted, looping <video> of the kit in use */}
+          {/* TODO: replace with a muted, looping <video> of someone controlling a device by thinking */}
           <div role="img" aria-label="Video placeholder" className="placeholder-media aspect-[4/3] md:aspect-[16/7]">
-            [Hero video: 10–15 s loop of D1 in use]
+            [Hero video: 10–15 s loop of someone controlling a device by thinking]
           </div>
         </div>
 
-        <section className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-20">
-          <div className="flex flex-wrap items-center gap-8 border-t border-line pt-10">
-            <div role="img" aria-label="Product photo placeholder" className="flex aspect-[4/3] w-full items-center justify-center rounded-xl bg-raised sm:w-[280px]">
-              <span className="block h-24 w-24 rounded-full bg-accent" />
-            </div>
-            <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-1.5">
-              <h2 className="text-[28px] font-bold leading-[34px] tracking-[-0.015em]">{KIT_NAME} retrofit kit</h2>
-              <p className="max-w-[520px] text-base leading-[26px] text-muted">
-                Clips over the joystick of a powered chair, scooter or robot. Steer with muscle or brain signals, with sensors that brake for you.
-              </p>
-            </div>
-            <div className="flex flex-[0_1_260px] flex-col items-start gap-1">
-              <div className="text-base">
-                <strong>{PRICE}</strong> founding batch price · {DEPOSIT} refundable deposit
+
+        <section id="vision" className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-20">
+          <h2 className="h2 mb-6 max-w-[720px]">Your brain already knows what you want to say and do. We&apos;re building the interface.</h2>
+          <div className="grid grid-cols-1 gap-x-12 md:grid-cols-2">
+            {[
+              ["Thought to text", "Decoding imagined words from brain signals, so people who can no longer speak can communicate again."],
+              ["Thought to action", "Decoding imagined movement to control wheelchairs, robots and computers without using your hands."],
+            ].map(([title, text]) => (
+              <div key={title} className="flex flex-col gap-2 border-t border-ink py-5">
+                <h3 className="text-[22px] font-bold tracking-[-0.01em]">{title}</h3>
+                <p className="text-base leading-[26px] text-muted">{text}</p>
               </div>
-              <div className="flex gap-4">
-                <Link href="/retrofitkit#reserve" className="link font-bold">Reserve</Link>
-                <Link href="/retrofitkit" className="link">Learn more</Link>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
 
@@ -88,16 +78,39 @@ export default function HomePage() {
         <section id="research" className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-20">
           <div className="flex flex-wrap items-center gap-x-12 gap-y-8 rounded-xl bg-raised p-6 md:p-10">
             <div className="flex min-w-0 flex-[1_1_380px] flex-col items-start gap-3">
-              <h2 className="text-[28px] font-bold leading-[34px] tracking-[-0.015em]">Research</h2>
+              <h2 className="text-[28px] font-bold leading-[34px] tracking-[-0.015em]">How it works</h2>
               <p className="max-w-[540px] text-base leading-[26px]">
-                We&apos;re working towards a headset that turns imagined words into text, for people who can no longer speak or
-                move. We build our own EEG hardware and decoders and work with patient groups, clinicians and Nanyang
-                Technological University.
+                A headset reads brain signals through the scalp, so nothing is implanted. We build our own EEG hardware and
+                decoders, and work with patient groups, clinicians and Nanyang Technological University.
               </p>
               <a href={`mailto:jackie@mindinterface.co?subject=Research`} className="link">Work with us on research</a>
             </div>
             <div className="min-w-0 flex-[1_1_320px]">
               <EegTraces />
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-20">
+          <div className="flex flex-wrap items-center gap-8 border-t border-line pt-10">
+            <div role="img" aria-label="Product photo placeholder" className="flex aspect-[4/3] w-full items-center justify-center rounded-xl bg-raised sm:w-[280px]">
+              <span className="block h-24 w-24 rounded-full bg-accent" />
+            </div>
+            <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-1.5">
+              <div className="text-sm text-muted">Our first product</div>
+              <h2 className="text-[28px] font-bold leading-[34px] tracking-[-0.015em]">{KIT_NAME} retrofit kit</h2>
+              <p className="max-w-[520px] text-base leading-[26px] text-muted">
+                Clips over the joystick of a powered chair, scooter or robot. Steer with muscle or brain signals, with sensors that brake for you.
+              </p>
+            </div>
+            <div className="flex flex-[0_1_260px] flex-col items-start gap-1">
+              <div className="text-base">
+                <strong>{PRICE}</strong> founding batch price · {DEPOSIT} refundable deposit
+              </div>
+              <div className="flex gap-4">
+                <Link href="/retrofitkit#reserve" className="link font-bold">Reserve</Link>
+                <Link href="/retrofitkit" className="link">Learn more</Link>
+              </div>
             </div>
           </div>
         </section>

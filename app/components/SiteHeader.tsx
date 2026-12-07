@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { CONTACT_EMAIL } from "../kit";
 
 const links = [
-  { href: "/retrofitkit", label: "D1 retrofit kit" },
-  { href: "/#research", label: "Research" },
+  { href: "/#vision", label: "What we build" },
+  { href: "/retrofitkit", label: "Products" },
+  { href: "/#research", label: "How it works" },
   { href: "/#updates", label: "Updates" },
   { href: "/#company", label: "Company" },
 ];
@@ -19,7 +21,7 @@ export function Logo() {
   );
 }
 
-export default function SiteHeader({ showReserve = true }: { showReserve?: boolean }) {
+export default function SiteHeader({ showContact = true }: { showContact?: boolean }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -35,10 +37,10 @@ export default function SiteHeader({ showReserve = true }: { showReserve?: boole
             </Link>
           ))}
         </nav>
-        {showReserve && (
-          <Link href="/retrofitkit#reserve" className="btn-outline hidden md:inline-flex">
-            Reserve
-          </Link>
+        {showContact && (
+          <a href={`mailto:${CONTACT_EMAIL}`} className="btn-outline hidden md:inline-flex">
+            Get in touch
+          </a>
         )}
         <button
           type="button"
@@ -62,9 +64,9 @@ export default function SiteHeader({ showReserve = true }: { showReserve?: boole
               {l.label}
             </Link>
           ))}
-          <Link href="/retrofitkit#reserve" onClick={() => setOpen(false)} className="btn-primary mt-4 w-full">
-            Reserve a D1
-          </Link>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="btn-outline mt-4 w-full">
+            Get in touch
+          </a>
         </nav>
       )}
     </header>
