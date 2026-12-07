@@ -122,9 +122,9 @@ export default function HomePage() {
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/neural-decoding.png"
-            alt="Signals from electrodes on the head travel as brain-wave traces into a decoder, which outputs text"
-            className="mx-auto mb-10 block h-auto w-full max-w-[880px]"
+            src="/headset-photo.jpg"
+            alt="A person wearing a 16-channel EEG headset"
+            className="mb-10 block aspect-[3/2] h-auto w-full rounded-xl bg-raised object-cover"
           />
           <SignalStrip />
         </section>
