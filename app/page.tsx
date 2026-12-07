@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
+import ContactForm from "./components/ContactForm";
 import SignalStrip from "./components/SignalStrip";
 import DemoGallery, { type Demo } from "./components/DemoGallery";
 import { DEPOSIT, KIT_NAME, PRICE } from "./kit";
@@ -117,7 +118,7 @@ export default function HomePage() {
                 A headset reads your brain&rsquo;s electrical activity through the scalp, with nothing implanted. Our
                 decoders turn what you imagine, a word or a movement, into text or a command.
               </p>
-              <a href="mailto:jackie@mindinterface.co?subject=Research" className="link">Work with us on research</a>
+              <a href="/#contact" className="link">Work with us on research</a>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -162,6 +163,20 @@ export default function HomePage() {
                 <span>{u.text}</span>
               </Link>
             ))}
+          </div>
+        </section>
+
+        <section id="contact" className="mx-auto max-w-site scroll-mt-20 px-5 pt-16 md:px-8 md:pt-20">
+          <div className="flex flex-wrap items-start gap-x-14 gap-y-8">
+            <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-3">
+              <h2 className="text-[28px] font-bold leading-[34px] tracking-[-0.015em]">Get in touch</h2>
+              <p className="max-w-[420px] text-base leading-[26px]">
+                Whether you&apos;d like to try it, work with us or invest, tell us a little about yourself and we&apos;ll reply by email.
+              </p>
+            </div>
+            <div className="min-w-0 flex-[1_1_480px]">
+              <ContactForm />
+            </div>
           </div>
         </section>
 
