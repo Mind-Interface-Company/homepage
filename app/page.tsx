@@ -110,15 +110,21 @@ export default function HomePage() {
         </section>
 
         <section id="research" className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-20">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-            <div className="flex min-w-0 max-w-[620px] flex-col gap-3">
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
+            <div className="flex min-w-0 max-w-[620px] flex-[1_1_420px] flex-col items-start gap-3">
               <h2 className="text-[28px] font-bold leading-[34px] tracking-[-0.015em]">How it works</h2>
               <p className="text-base leading-[26px]">
                 A headset reads your brain&rsquo;s electrical activity through the scalp, with nothing implanted. Our
                 decoders turn what you imagine, a word or a movement, into text or a command.
               </p>
+              <a href="mailto:jackie@mindinterface.co?subject=Research" className="link">Work with us on research</a>
             </div>
-            <a href="mailto:jackie@mindinterface.co?subject=Research" className="link">Work with us on research</a>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/headset-photo.jpg"
+              alt="A person wearing a 16-channel EEG headset"
+              className="block aspect-[3/2] w-full min-w-0 flex-[0_1_440px] rounded-xl bg-raised object-cover"
+            />
           </div>
           <SignalStrip />
         </section>

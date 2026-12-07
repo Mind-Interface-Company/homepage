@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 // Real EEG scrolls past like a chart recorder. Two modes:
-//  - Thought to text: imagined phonemes (public data, LaRocco et al. 2023)
+//  - Thought to text: imagined phonemes (LaRocco et al. 2023, ghostTalkerAlpha, MIT licence)
 //  - Thought to action: imagined left/right hand movement (our own recording)
 // Cued imagery windows are shaded and the imagined item lights up on the right.
 // Loops; static under prefers-reduced-motion.
@@ -31,25 +31,12 @@ const MODES: Mode[] = [
     tab: "Thought to text",
     src: "/data/speech-strip.json",
     items: [
-      { key: "tʃ", glyph: "/tʃ/", name: "ch" },
-      { key: "z", glyph: "/z/", name: "z" },
+      { key: "tʃ", glyph: "ch", name: "ch" },
+      { key: "z", glyph: "z", name: "z" },
     ],
-    windowLabel: (k) => `imagining /${k}/`,
+    windowLabel: (k) => `imagining “${k === "tʃ" ? "ch" : k}”`,
     note: (
-      <>
-        Someone silently imagines saying a sound: /tʃ/ as in &ldquo;chair&rdquo;, then /z/ as in &ldquo;zoo&rdquo;. English
-        is built from 44 of these sounds, so decoding them is a route to open-vocabulary text. Frontal and temporal
-        channels, 4–45 Hz. Data from{" "}
-        <a
-          className="underline underline-offset-2"
-          href="https://doi.org/10.3389/fninf.2023.1306277"
-          target="_blank"
-          rel="noreferrer"
-        >
-          LaRocco et al., 2023
-        </a>
-        , the 44-phoneme study we are replicating; two trials shown back to back.
-      </>
+      <>Imagining saying &ldquo;ch&rdquo;, then &ldquo;z&rdquo;.</>
     ),
     aria: "A real EEG recording from channels Fp1, F3 and T3 scrolling past, with the periods where the person imagined saying a sound shaded",
   },
@@ -63,10 +50,7 @@ const MODES: Mode[] = [
     ],
     windowLabel: (k) => `imagining ${k}`,
     note: (
-      <>
-        Imagining a left or right hand movement changes the rhythms over the motor areas. 16 seconds from one of our
-        sessions: three channels over the motor cortex, filtered to 8–30 Hz.
-      </>
+      <>Imagining moving the left or right hand. From one of our own sessions.</>
     ),
     aria: "A real EEG recording from channels C3, Cz and C4 scrolling past, with the periods where the person imagined moving left or right shaded",
   },
