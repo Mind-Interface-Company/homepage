@@ -1,7 +1,7 @@
 import Link from "next/link";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
-import EegTraces from "./components/EegTraces";
+import SignalStrip from "./components/SignalStrip";
 import DemoGallery, { type Demo } from "./components/DemoGallery";
 import { DEPOSIT, KIT_NAME, PRICE } from "./kit";
 
@@ -110,19 +110,21 @@ export default function HomePage() {
         </section>
 
         <section id="research" className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-20">
-          <div className="flex flex-wrap items-center gap-x-12 gap-y-8 rounded-xl bg-raised p-6 md:p-10">
-            <div className="flex min-w-0 flex-[1_1_380px] flex-col items-start gap-3">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+            <div className="flex min-w-0 max-w-[620px] flex-col gap-3">
               <h2 className="text-[28px] font-bold leading-[34px] tracking-[-0.015em]">How it works</h2>
-              <p className="max-w-[540px] text-base leading-[26px]">
-                A headset reads brain signals through the scalp, so nothing is implanted. We build our own EEG hardware and
-                decoders, and work with patient groups, clinicians and Nanyang Technological University.
+              <p className="text-base leading-[26px]">
+                When you imagine moving your left or right hand, the brain rhythms over your motor areas change. A headset
+                picks this up through the scalp, with nothing implanted, and our decoders turn it into a command.
               </p>
-              <a href={`mailto:jackie@mindinterface.co?subject=Research`} className="link">Work with us on research</a>
+              <p className="text-sm leading-[22px] text-muted">
+                Below is 16 seconds of a real recording from one of our sessions: three channels over the motor cortex,
+                filtered to the 8–30 Hz rhythms that change with imagined movement.
+              </p>
             </div>
-            <div className="min-w-0 flex-[1_1_320px]">
-              <EegTraces />
-            </div>
+            <a href="mailto:jackie@mindinterface.co?subject=Research" className="link">Work with us on research</a>
           </div>
+          <SignalStrip />
         </section>
 
         <section className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-20">
