@@ -76,9 +76,13 @@ export default function HomePage() {
               className="block aspect-video w-full rounded-xl bg-raised object-cover md:col-span-2"
             />
             <div className="grid grid-cols-2 gap-4 md:grid-cols-1 md:gap-6">
-              <a href="#" aria-label="Video: moving a cursor by imagining left and right" className="block">
-                <div className="placeholder-media aspect-video">[Video: cursor demo]</div>
-              </a>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/arm.jpg"
+                alt="A robot arm drawing on a canvas, controlled by EEG, at a public demo"
+                loading="lazy"
+                className="block aspect-video w-full rounded-xl object-cover"
+              />
               <a href="#" aria-label="Video: first hands-free drive" className="block">
                 <div className="placeholder-media aspect-video">[Video: first hands-free drive]</div>
               </a>
