@@ -47,9 +47,10 @@ const demos: Demo[] = [
   {
     src: "/demo-hebbian.mp4",
     poster: "/demo-hebbian.jpg",
-    label: "Brain–computer interface and Hebbian RUA for human-in-the-loop teleoperation, with subtitles",
-    title: "Two robot arms, one person in the loop",
-    body: "Our brain–computer interface paired with Hebbian Robotics' Robot Use Agent to control two robot arms. Watch the video: the subtitles walk through each step.",
+    label: "Hands-free teleoperation of two robot arms with a brain–computer interface and Hebbian RUA, with subtitles",
+    title: "Hands-free control of two robot arms",
+    body: "A headband reads eye movements and blinks, so the operator picks objects and confirms actions without touching anything. AI vision draws boxes around the objects on the table. Three cameras recreate the table in simulation, where the system rehearses how to get the wooden block into the crate, here by passing it in the air from one arm to the other. The moves that work in simulation become skills that Hebbian's Robot Use Agent then runs on the real arms.",
+    meta: "Hebbian RUA x Gemini hackathon. Human-in-the-loop, real-to-sim-to-real teleoperation.",
   },
 ];
 
