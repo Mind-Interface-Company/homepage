@@ -120,6 +120,12 @@ export default function HomePage() {
             </div>
             <a href="mailto:jackie@mindinterface.co?subject=Research" className="link">Work with us on research</a>
           </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/neural-decoding.png"
+            alt="Signals from electrodes on the head travel as brain-wave traces into a decoder, which outputs text"
+            className="mx-auto mb-10 block h-auto w-full max-w-[880px]"
+          />
           <SignalStrip />
         </section>
 
