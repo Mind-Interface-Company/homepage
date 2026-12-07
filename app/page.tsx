@@ -29,7 +29,7 @@ export default function HomePage() {
               <Link href="#vision" className="link px-3">What we&apos;re building</Link>
             </div>
           </div>
-          <div className="relative w-full min-w-0 md:max-w-[440px] md:flex-[0_1_440px]">
+          <div className="w-full min-w-0 md:max-w-[440px] md:flex-[0_1_440px]">
             <video
               src="/hero.mp4"
               poster="/hero-poster.jpg"
@@ -67,19 +67,16 @@ export default function HomePage() {
         <section id="demos" className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-20">
           <h2 className="mb-6 text-[28px] font-bold leading-[34px] tracking-[-0.015em]">See it working</h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            <a href="#" className="flex flex-col gap-2.5 md:col-span-2">
-              <div role="img" aria-label="Video thumbnail placeholder" className="aspect-video rounded-xl bg-raised" />
-              <div className="text-[17px] font-bold">Painting with a robot arm, live at AI Engineer Singapore</div>
-              <div className="text-sm text-muted">May 2026 · real-time EEG</div>
+            {/* TODO: replace placeholders with video thumbnails and links */}
+            <a href="#" aria-label="Video: painting with a robot arm, live at AI Engineer Singapore" className="block md:col-span-2">
+              <div className="placeholder-media aspect-video">[Video: robot-arm painting]</div>
             </a>
             <div className="grid grid-cols-2 gap-4 md:grid-cols-1 md:gap-6">
-              <a href="#" className="flex flex-col gap-2">
-                <div role="img" aria-label="Video thumbnail placeholder" className="aspect-video rounded-xl bg-raised" />
-                <div className="text-base font-bold">Moving a cursor by imagining left and right</div>
+              <a href="#" aria-label="Video: moving a cursor by imagining left and right" className="block">
+                <div className="placeholder-media aspect-video">[Video: cursor demo]</div>
               </a>
-              <a href="#" className="flex flex-col gap-2">
-                <div role="img" aria-label="Video thumbnail placeholder" className="aspect-video rounded-xl bg-raised" />
-                <div className="text-base font-bold">[Next demo: first hands-free drive]</div>
+              <a href="#" aria-label="Video: first hands-free drive" className="block">
+                <div className="placeholder-media aspect-video">[Video: first hands-free drive]</div>
               </a>
             </div>
           </div>
