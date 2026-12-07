@@ -16,12 +16,12 @@ export default function HomePage() {
       <SiteHeader />
 
       <main>
-        <section className="mx-auto flex max-w-site flex-wrap items-end gap-x-16 gap-y-6 px-5 pb-8 pt-12 md:px-8 md:pb-10 md:pt-[72px]">
-          <h1 className="min-w-0 flex-[1_1_520px] text-[44px] font-bold leading-none tracking-[-0.03em] md:text-[64px]">
-            Thought to text and action.
-          </h1>
-          <div className="flex flex-[1_1_340px] flex-col items-start gap-5">
-            <p className="text-lg leading-7">
+        <section className="mx-auto flex max-w-site flex-col gap-10 px-5 pt-10 md:flex-row md:items-center md:gap-16 md:px-8 md:pt-14">
+          <div className="flex min-w-0 flex-col items-start gap-5 md:flex-[1_1_480px]">
+            <h1 className="text-[44px] font-bold leading-none tracking-[-0.03em] md:text-[64px]">
+              Thought to text and action.
+            </h1>
+            <p className="max-w-[520px] text-lg leading-7">
               We build non-invasive brain–computer interfaces so people can communicate and control technology by thinking. No surgery.
             </p>
             <div className="flex flex-wrap gap-3">
@@ -29,14 +29,21 @@ export default function HomePage() {
               <Link href="#vision" className="link px-3">What we&apos;re building</Link>
             </div>
           </div>
+          <figure className="flex w-full min-w-0 flex-col gap-2 md:max-w-[440px] md:flex-[0_1_440px]">
+            <video
+              src="/hero.mp4"
+              poster="/hero-poster.jpg"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label="Jackie moving a cursor left and right to targets by imagining movement, wearing a 16-channel EEG headset"
+              className="block aspect-[4/5] w-full rounded-xl bg-raised object-cover"
+            />
+            <figcaption className="text-[13px] text-muted">Real time. Moving a cursor by imagining left and right.</figcaption>
+          </figure>
         </section>
-
-        <div className="mx-auto max-w-site px-5 md:px-8">
-          {/* TODO: replace with a muted, looping <video> of someone controlling a device by thinking */}
-          <div role="img" aria-label="Video placeholder" className="placeholder-media aspect-[4/3] md:aspect-[16/7]">
-            [Hero video: 10–15 s loop of someone controlling a device by thinking]
-          </div>
-        </div>
 
 
         <section id="vision" className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-20">
