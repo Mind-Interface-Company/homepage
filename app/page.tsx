@@ -29,7 +29,7 @@ export default function HomePage() {
               <Link href="#vision" className="link px-3">What we&apos;re building</Link>
             </div>
           </div>
-          <div className="w-full min-w-0 md:max-w-[440px] md:flex-[0_1_440px]">
+          <div className="relative w-full min-w-0 md:max-w-[440px] md:flex-[0_1_440px]">
             <video
               src="/hero.mp4"
               poster="/hero-poster.jpg"
@@ -41,6 +41,10 @@ export default function HomePage() {
               aria-label="Jackie moving a cursor left and right to targets by imagining movement, wearing a 16-channel EEG headset"
               className="block aspect-[4/5] w-full rounded-xl bg-raised object-cover"
             />
+            <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-sm bg-ink px-2.5 py-1.5 text-[13px] leading-[18px] text-raised">
+              <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-accent" />
+              Live, unedited
+            </span>
           </div>
         </section>
 
