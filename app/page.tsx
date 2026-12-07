@@ -10,6 +10,14 @@ const updates = [
   { date: "May 2026", text: "Live EEG demo at AI Engineer Singapore", href: "#" },
 ];
 
+const demos = [
+  { src: "/demo-car-split.mp4", poster: "/demo-car-split.jpg", label: "Video: driving a robot car with an EEG headset, car and screen shown together" },
+  { src: "/demo-rua.mp4", poster: "/demo-rua.jpg", label: "Video: robot arms placing a wooden block into a crate, controlled with a brain–computer interface and an AI agent" },
+  { src: "/demo-studio.mp4", poster: "/demo-studio.jpg", label: "Video: a robot arm painting on canvas, controlled by EEG, in an artist studio" },
+  { src: "/demo-superai.mp4", poster: "/demo-superai.jpg", label: "Video: a robot arm drawing on a canvas, controlled by EEG, at a public demo" },
+  { src: "/car.mp4", poster: "/car-poster.jpg", label: "Video: driving a toy car on a track with an EEG headband at a public demo" },
+];
+
 export default function HomePage() {
   return (
     <>
@@ -62,28 +70,22 @@ export default function HomePage() {
 
         <section id="demos" className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-20">
           <h2 className="mb-6 text-[28px] font-bold leading-[34px] tracking-[-0.015em]">See it working</h2>
-          <div className="-mx-5 flex snap-x snap-mandatory scroll-pl-5 gap-4 overflow-x-auto px-5 pb-1 md:mx-0 md:gap-6 md:overflow-visible md:px-0">
-            <div className="w-[75%] shrink-0 snap-start sm:w-[45%] md:w-auto md:flex-1">
-              <video
-                src="/car.mp4"
-                poster="/car-poster.jpg"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label="Video: driving a toy car on a track with an EEG headband at a public demo"
-                className="block aspect-[2/3] w-full rounded-xl bg-raised object-cover"
-              />
-            </div>
-            <div className="w-[75%] shrink-0 snap-start sm:w-[45%] md:w-auto md:flex-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/arm.jpg" alt="A robot arm drawing on a canvas, controlled by EEG, at a public demo" loading="lazy" className="block aspect-[2/3] w-full rounded-xl bg-raised object-cover" />
-            </div>
-            <div className="w-[75%] shrink-0 snap-start sm:w-[45%] md:w-auto md:flex-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/robot-arm.jpg" alt="Jackie wearing a 16-channel EEG headset beside a robot arm and laptop" loading="lazy" className="block aspect-[2/3] w-full rounded-xl bg-raised object-cover" />
-            </div>
+          <div className="-mx-5 flex snap-x snap-mandatory scroll-pl-5 gap-4 overflow-x-auto px-5 pb-1 md:mx-0 md:scroll-pl-0 md:gap-6 md:px-0">
+            {demos.map((d) => (
+              <div key={d.src} className="w-[75%] shrink-0 snap-start sm:w-[45%] md:w-[30%]">
+                <video
+                  src={d.src}
+                  poster={d.poster}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label={d.label}
+                  className="block aspect-[2/3] w-full rounded-xl bg-raised object-cover"
+                />
+              </div>
+            ))}
           </div>
         </section>
 
