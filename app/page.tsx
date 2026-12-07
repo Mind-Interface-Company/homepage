@@ -64,9 +64,17 @@ export default function HomePage() {
           <h2 className="mb-6 text-[28px] font-bold leading-[34px] tracking-[-0.015em]">See it working</h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {/* TODO: replace placeholders with video thumbnails and links */}
-            <a href="#" aria-label="Video: painting with a robot arm, live at AI Engineer Singapore" className="block md:col-span-2">
-              <div className="placeholder-media aspect-video">[Video: robot-arm painting]</div>
-            </a>
+            <video
+              src="/car.mp4"
+              poster="/car-poster.jpg"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label="Video: driving a toy car on a track with an EEG headband at a public demo"
+              className="block aspect-video w-full rounded-xl bg-raised object-cover md:col-span-2"
+            />
             <div className="grid grid-cols-2 gap-4 md:grid-cols-1 md:gap-6">
               <a href="#" aria-label="Video: moving a cursor by imagining left and right" className="block">
                 <div className="placeholder-media aspect-video">[Video: cursor demo]</div>
@@ -139,9 +147,13 @@ export default function HomePage() {
               </p>
               <a href="mailto:jackie@mindinterface.co?subject=Careers" className="link self-start">Careers</a>
             </div>
-            <div role="img" aria-label="Team photo placeholder" className="placeholder-media aspect-[3/2] min-w-0 flex-[1_1_380px]">
-              [Team photo]
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/team.jpg"
+              alt="Jackie wearing a 16-channel EEG headset beside a robot arm and laptop"
+              loading="lazy"
+              className="block aspect-[4/5] w-full min-w-0 rounded-xl object-cover md:max-w-[400px] md:flex-[0_1_400px]"
+            />
           </div>
         </section>
       </main>
