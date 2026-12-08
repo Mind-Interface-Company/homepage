@@ -15,6 +15,7 @@ const columns = [
     links: [
       { href: "/#company", label: "About" },
       { href: "/#research", label: "Research" },
+      { href: "/updates", label: "Updates" },
       { href: `mailto:${CONTACT_EMAIL}?subject=Careers`, label: "Careers" },
     ],
   },
