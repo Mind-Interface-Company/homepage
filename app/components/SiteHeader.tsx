@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import LogoMark from "./LogoMark";
 import { useState } from "react";
 
 const links = [
@@ -14,7 +15,7 @@ const links = [
 export function Logo() {
   return (
     <Link href="/" className="flex min-h-12 items-center gap-2.5 text-[17px] font-bold tracking-[-0.01em]">
-      <span aria-hidden="true" className="inline-block h-4 w-4 rounded-full bg-accent" />
+      <LogoMark className="h-6 w-6 shrink-0" />
       Mind Interface Company
     </Link>
   );

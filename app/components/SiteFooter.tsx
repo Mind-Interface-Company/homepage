@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LogoMark from "./LogoMark";
 import { CONTACT_EMAIL } from "../kit";
 
 const columns = [
@@ -36,7 +37,7 @@ export default function SiteFooter() {
         <div className="flex flex-wrap gap-x-16 gap-y-8">
           <div className="flex min-w-[240px] flex-1 flex-col gap-2">
             <div className="flex items-center gap-2.5 text-[17px] font-bold">
-              <span aria-hidden="true" className="inline-block h-4 w-4 rounded-full bg-accent" />
+              <LogoMark className="h-6 w-6 shrink-0" />
               Mind Interface Company
             </div>
             <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm leading-7 text-grey-300 hover:text-white">
