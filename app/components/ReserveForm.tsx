@@ -69,10 +69,10 @@ export default function ReserveForm() {
         </select>
       </label>
       <label className="flex flex-col gap-1.5 text-sm">
-        Control band
+        Control
         <select name="band" className={field}>
-          <option>EMG (included)</option>
-          <option>{`EMG + EEG (+${EEG_ADDON})`}</option>
+          <option>Armband control (included)</option>
+          <option>{`Armband + mind control (+${EEG_ADDON})`}</option>
         </select>
       </label>
       <label className="flex flex-col gap-1.5 text-sm sm:col-span-2">

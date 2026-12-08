@@ -22,14 +22,14 @@ const safety = [
 ];
 
 const specs: [string, string][] = [
-  ["Control", `EMG band (included) or EEG band (+${EEG_ADDON})`],
+  ["Control", `Armband control (included) or mind control (+${EEG_ADDON})`],
   ["Commands", "[e.g. forward, left, right, stop]"],
   ["Sensing", "Lidar, cameras, ultrasound"],
   ["Compatible with", "[Joystick types / chair models]"],
   ["Installation", "Clamp-on, [time] minutes"],
   ["Battery", "[Hours] per charge"],
   ["Weight", "[Weight]"],
-  ["In the box", "Control band, joystick actuator, sensing module, charger, [mounts]"],
+  ["In the box", "Armband, joystick actuator, sensing module, charger, [mounts]"],
 ];
 
 const faqs = [
@@ -38,8 +38,8 @@ const faqs = [
     a: "It's designed for standard proportional joysticks. Tell us the make and model when you order and we'll confirm it fits before we ship. If it doesn't, you get a full refund.",
   },
   {
-    q: "EMG or EEG?",
-    a: `EMG is quicker to learn if you can make small muscle movements, and comes with the kit. EEG needs no movement and is a ${EEG_ADDON} add-on. You can add it later.`,
+    q: "Armband or mind control?",
+    a: `Armband control is quicker to learn if you can make small muscle movements, and comes with the kit. Mind control needs no movement and is a ${EEG_ADDON} add-on. You can add it later.`,
   },
   {
     q: "Can I get a refund?",
@@ -115,7 +115,7 @@ export default function RetrofitKitPage() {
               <div className="text-[26px] font-bold tracking-[-0.01em]">{PRICE}</div>
               <p className="text-[15px] leading-[22px] text-muted">
                 Founding batch price, first {BATCH_SIZE} units only. <strong className="text-ink">{UNITS_LEFT} left.</strong>{" "}
-                Includes the EMG band; EEG band +{EEG_ADDON}.
+                Includes armband control; mind control +{EEG_ADDON}.
               </p>
               <p className="text-[15px] leading-[22px] text-muted">Pay in full to secure your kit.</p>
             </div>
@@ -140,7 +140,7 @@ export default function RetrofitKitPage() {
             </div>
             <Feature
               title="Steer with muscle or mind"
-              text="Choose the EMG band, which reads small muscle movements, or the EEG band, which reads brain signals and needs no movement at all. A short setup learns your signals."
+              text="Choose armband control, which reads small muscle movements, or mind control, which reads brain signals and needs no movement at all. A short setup learns your signals."
               media="control band being worn"
             />
             <Feature
@@ -230,7 +230,7 @@ export default function RetrofitKitPage() {
               <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-accent" />
               {UNITS_LEFT} of {BATCH_SIZE} left
             </p>
-            <p className="text-[17px] leading-[27px]">Pay {PRICE} in full to secure your kit (+{EEG_ADDON} with the EEG band).</p>
+            <p className="text-[17px] leading-[27px]">Pay {PRICE} in full to secure your kit (+{EEG_ADDON} with mind control).</p>
             <p className="text-[15px] leading-6 text-muted">
               Changed your mind? Ask any time before your kit ships and we refund you in full.
             </p>
@@ -246,7 +246,7 @@ export default function RetrofitKitPage() {
             <li>{KIT_NAME} is a consumer product. It is not a medical device and is not intended to diagnose, treat or prevent any condition.</li>
             <li>Sensing has limits. It may not detect [e.g. glass, thin objects, some surfaces in heavy rain]. Stay aware of your surroundings.</li>
             <li>
-              {KIT_NAME} is in development. Specifications and timing may change before shipping. Founding batch price {PRICE} (EEG band +{EEG_ADDON}),
+              {KIT_NAME} is in development. Specifications and timing may change before shipping. Founding batch price {PRICE} (mind control +{EEG_ADDON}),
               limited to {BATCH_SIZE} units and paid in full at order.
             </li>
             <li>Your payment is fully refundable on request until your kit ships. [Link to order terms]</li>
