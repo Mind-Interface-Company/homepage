@@ -54,7 +54,9 @@ export default async function UpdatePost({ params }: { params: { slug: string } 
           />
         )}
         <article className="post mt-8">
-          <MDXRemote source={post.content} components={mdxComponents} />
+          {/* Posts come only from people with write access to the repo. Allow simple
+              expressions like loop={true} that the editor writes; dangerous JS stays blocked. */}
+          <MDXRemote source={post.content} components={mdxComponents} options={{ blockJS: false }} />
         </article>
       </main>
       <SiteFooter />
