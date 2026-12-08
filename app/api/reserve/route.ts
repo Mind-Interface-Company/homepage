@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
     type: "reserve" as const,
     name,
     email,
-    details: { "Use it with": clean(body.useWith), "Control band": clean(body.band), "Make and model": clean(body.model) },
+    details: { "Use it with": clean(body.useWith), "Control": clean(body.band), "Make and model": clean(body.model) },
     page: "/retrofitkit",
   };
   try {
