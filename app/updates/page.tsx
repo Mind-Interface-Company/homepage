@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import LogoMark from "../components/LogoMark";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import { formatDate, getUpdates } from "../lib/updates";
@@ -23,10 +25,19 @@ export default async function UpdatesPage() {
             <Link
               key={p.slug}
               href={`/updates/${p.slug}`}
-              className="group grid grid-cols-1 gap-1 border-t border-line py-6 sm:grid-cols-[160px_1fr] sm:gap-6"
+              className="group grid grid-cols-[96px_1fr] items-start gap-4 border-t border-line py-6 sm:grid-cols-[160px_1fr] sm:gap-6"
             >
-              <span className="text-sm text-muted sm:pt-1 sm:text-base">{formatDate(p.date)}</span>
+              <span className="relative block aspect-square w-full overflow-hidden rounded-lg bg-raised">
+                {p.cover ? (
+                  <Image src={p.cover} alt="" fill sizes="160px" className="object-cover" />
+                ) : (
+                  <span className="flex h-full w-full items-center justify-center">
+                    <LogoMark className="h-1/3 w-1/3 opacity-90" />
+                  </span>
+                )}
+              </span>
               <span className="flex flex-col gap-1.5">
+                <span className="text-sm text-muted">{formatDate(p.date)}</span>
                 <span className="text-[20px] font-bold leading-7 tracking-[-0.01em] group-hover:underline group-hover:underline-offset-4">{p.title}</span>
                 {p.summary && <span className="max-w-[680px] text-base leading-[26px] text-muted">{p.summary}</span>}
               </span>
