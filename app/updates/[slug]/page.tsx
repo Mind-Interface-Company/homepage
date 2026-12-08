@@ -42,7 +42,7 @@ export default async function UpdatePost({ params }: { params: { slug: string } 
         <p className="mt-8 text-sm text-muted">{formatDate(post.date)}</p>
         <h1 className="mt-2 text-[34px] font-bold leading-[40px] tracking-[-0.02em] md:text-[44px] md:leading-[50px]">{post.title}</h1>
         {post.summary && <p className="mt-4 text-[19px] leading-[30px] text-muted">{post.summary}</p>}
-        {post.cover && (
+        {post.cover && !/<Video\b/.test(post.content) && (
           <Image
             src={post.cover}
             alt=""
