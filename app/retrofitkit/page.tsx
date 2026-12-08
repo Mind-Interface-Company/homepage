@@ -3,14 +3,14 @@ import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import D1Explainer3D from "../components/D1Explainer3D";
 import ReserveForm from "../components/ReserveForm";
-import { BATCH_SIZE, DEPOSIT, EEG_ADDON, KIT_NAME, PRICE, SHIPPING_WINDOW, UNITS_LEFT } from "../kit";
+import { BATCH_SIZE, EEG_ADDON, KIT_NAME, PRICE, SHIPPING_WINDOW, UNITS_LEFT } from "../kit";
 
 export const metadata: Metadata = {
   title: `${KIT_NAME} retrofit kit — Mind Interface Company`,
-  description: `Hands-free drive for anything with a joystick. Founding batch ${PRICE}, reserve with a ${DEPOSIT} refundable deposit.`,
+  description: `Hands-free drive for anything with a joystick. Founding batch ${PRICE}, fully refundable until it ships.`,
   openGraph: {
     title: `${KIT_NAME}: hands-free drive for anything with a joystick`,
-    description: `Founding batch of ${BATCH_SIZE}. Reserve with a ${DEPOSIT} refundable deposit.`,
+    description: `Founding batch of ${BATCH_SIZE}. Pre-order now, fully refundable until it ships.`,
   },
 };
 
@@ -42,8 +42,8 @@ const faqs = [
     a: `EMG is quicker to learn if you can make small muscle movements, and comes with the kit. EEG needs no movement and is a ${EEG_ADDON} add-on. You can add it later.`,
   },
   {
-    q: "What happens to my deposit?",
-    a: `${DEPOSIT} holds one of the ${BATCH_SIZE} founding-batch places. Ask for it back any time before your kit ships and you get all of it.`,
+    q: "Can I get a refund?",
+    a: `Yes. Paying in full secures one of the ${BATCH_SIZE} founding-batch kits. Ask for your money back any time before your kit ships and you get all of it.`,
   },
   {
     q: "Why is the founding batch cheaper?",
@@ -117,11 +117,11 @@ export default function RetrofitKitPage() {
                 Founding batch price, first {BATCH_SIZE} units only. <strong className="text-ink">{UNITS_LEFT} left.</strong>{" "}
                 Includes the EMG band; EEG band +{EEG_ADDON}.
               </p>
-              <p className="text-[15px] leading-[22px] text-muted">Reserve now with a {DEPOSIT} deposit.</p>
+              <p className="text-[15px] leading-[22px] text-muted">Pay in full to secure your kit.</p>
             </div>
-            <a href="#reserve" className="btn-primary w-full sm:w-auto">Reserve</a>
+            <a href="#reserve" className="btn-primary w-full sm:w-auto">Pre-order</a>
             <ul className="flex w-full flex-col gap-2 border-t border-line pt-4 text-[15px]">
-              <li>Deposit fully refundable until your kit ships</li>
+              <li>Full refund any time until your kit ships</li>
               <li>Estimated shipping {SHIPPING_WINDOW}</li>
               <li>Fits standard joysticks, no tools or rewiring</li>
             </ul>
@@ -225,14 +225,14 @@ export default function RetrofitKitPage() {
         {/* Reserve */}
         <section id="reserve" className="mx-auto flex max-w-site flex-col gap-8 px-5 py-16 md:flex-row md:gap-14 md:px-8 md:py-[72px]">
           <div className="flex flex-col gap-3 md:flex-[1_1_380px]">
-            <h2 className="h2">Reserve a founding-batch kit</h2>
+            <h2 className="h2">Pre-order a founding-batch kit</h2>
             <p className="inline-flex items-center gap-2 text-[17px] font-bold">
               <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-accent" />
               {UNITS_LEFT} of {BATCH_SIZE} left
             </p>
-            <p className="text-[17px] leading-[27px]">{DEPOSIT} holds your place. You pay the balance when your kit is ready to ship.</p>
+            <p className="text-[17px] leading-[27px]">Pay {PRICE} in full to secure your kit (+{EEG_ADDON} with the EEG band).</p>
             <p className="text-[15px] leading-6 text-muted">
-              We&apos;ll confirm the final price before we charge the balance. If you don&apos;t accept it, we refund your deposit in full.
+              Changed your mind? Ask any time before your kit ships and we refund you in full.
             </p>
           </div>
           <div className="min-w-0 md:flex-[1_1_480px]">
@@ -247,9 +247,9 @@ export default function RetrofitKitPage() {
             <li>Sensing has limits. It may not detect [e.g. glass, thin objects, some surfaces in heavy rain]. Stay aware of your surroundings.</li>
             <li>
               {KIT_NAME} is in development. Specifications and timing may change before shipping. Founding batch price {PRICE} (EEG band +{EEG_ADDON}),
-              limited to {BATCH_SIZE} units; we confirm the final price before charging the balance, and refund the deposit in full if you don&apos;t accept it.
+              limited to {BATCH_SIZE} units and paid in full at order.
             </li>
-            <li>The {DEPOSIT} deposit is fully refundable on request until your kit ships. [Link to reservation terms]</li>
+            <li>Your payment is fully refundable on request until your kit ships. [Link to order terms]</li>
           </ol>
         </section>
       </main>
@@ -261,7 +261,7 @@ export default function RetrofitKitPage() {
             <div className="font-bold">{KIT_NAME} · {PRICE}</div>
             <div className="text-muted">{UNITS_LEFT} of {BATCH_SIZE} left</div>
           </div>
-          <a href="#reserve" className="btn-primary">Reserve for {DEPOSIT}</a>
+          <a href="#reserve" className="btn-primary">Pre-order</a>
         </div>
       </div>
 
