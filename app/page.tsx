@@ -4,13 +4,9 @@ import SiteFooter from "./components/SiteFooter";
 import ContactForm from "./components/ContactForm";
 import SignalStrip from "./components/SignalStrip";
 import DemoGallery, { type Demo } from "./components/DemoGallery";
+import { formatDate, getUpdates } from "./lib/updates";
 import { DEPOSIT, KIT_NAME, PRICE } from "./kit";
 
-const updates = [
-  { date: "Dec 2026", text: `${KIT_NAME} founding batch opens for reservations`, href: "/retrofitkit" },
-  { date: "Dec 2026", text: "Accepted into the NVIDIA Inception programme", href: "#" },
-  { date: "May 2026", text: "Live EEG demo at AI Engineer Singapore", href: "#" },
-];
 
 const demos: Demo[] = [
   {
@@ -55,7 +51,8 @@ const demos: Demo[] = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const updates = (await getUpdates()).slice(0, 3);
   return (
     <>
       <SiteHeader />
@@ -155,12 +152,15 @@ export default function HomePage() {
         </section>
 
         <section id="updates" className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-20">
-          <h2 className="mb-4 text-[28px] font-bold leading-[34px] tracking-[-0.015em]">Updates</h2>
+          <div className="mb-4 flex items-baseline justify-between gap-4">
+            <h2 className="text-[28px] font-bold leading-[34px] tracking-[-0.015em]">Updates</h2>
+            <Link href="/updates" className="link text-base">All updates</Link>
+          </div>
           <div className="border-b border-line">
             {updates.map((u) => (
-              <Link key={u.text} href={u.href} className="grid grid-cols-1 gap-1 border-t border-line py-4 text-base sm:grid-cols-[120px_1fr] sm:gap-4">
-                <span className="text-sm text-muted sm:text-base">{u.date}</span>
-                <span>{u.text}</span>
+              <Link key={u.slug} href={`/updates/${u.slug}`} className="grid grid-cols-1 gap-1 border-t border-line py-4 text-base sm:grid-cols-[120px_1fr] sm:gap-4">
+                <span className="text-sm text-muted sm:text-base">{formatDate(u.date, "short")}</span>
+                <span>{u.title}</span>
               </Link>
             ))}
           </div>

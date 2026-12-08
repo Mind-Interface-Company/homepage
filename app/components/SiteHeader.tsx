@@ -7,7 +7,7 @@ const links = [
   { href: "/#vision", label: "What we build" },
   { href: "/retrofitkit", label: "Products" },
   { href: "/#research", label: "How it works" },
-  { href: "/#updates", label: "Updates" },
+  { href: "/updates", label: "Updates" },
   { href: "/#company", label: "Company" },
 ];
 
