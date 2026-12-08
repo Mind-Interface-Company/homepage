@@ -35,7 +35,7 @@ const specs: [string, string][] = [
 const faqs = [
   {
     q: "Will it fit mine?",
-    a: "It's designed for standard proportional joysticks. Tell us the make and model when you reserve and we'll confirm before you pay anything more.",
+    a: "It's designed for standard proportional joysticks. Tell us the make and model when you order and we'll confirm it fits before we ship. If it doesn't, you get a full refund.",
   },
   {
     q: "EMG or EEG?",
