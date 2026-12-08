@@ -1,50 +1,25 @@
-import { randomUUID } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { put } from "@vercel/blob";
+import { clean, isBot, isEmail, saveLead, sendAlerts } from "../../lib/leads";
 
 export async function POST(req: NextRequest) {
-  let email: unknown;
-
+  let body: Record<string, unknown>;
   try {
-    const body = await req.json();
-    email = body?.email;
+    body = await req.json();
   } catch {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
+  if (isBot(body)) return NextResponse.json({ ok: true });
 
-  if (
-    typeof email !== "string" ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
-  ) {
-    return NextResponse.json(
-      { error: "Please enter a valid email address." },
-      { status: 400 }
-    );
-  }
+  const email = clean(body.email).toLowerCase();
+  if (!isEmail(email)) return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
 
-  const normalizedEmail = email.trim().toLowerCase();
-  const key = `waitlist/${Date.now()}-${randomUUID()}.json`;
-
+  const lead = { type: "waitlist" as const, email, page: clean(body.page, 200) };
   try {
-    await put(
-      key,
-      JSON.stringify({
-        email: normalizedEmail,
-        submittedAt: new Date().toISOString(),
-      }),
-      {
-        access: "private",
-        contentType: "application/json",
-        addRandomSuffix: false,
-      }
-    );
+    await saveLead(lead, req.headers.get("user-agent") ?? "");
   } catch (err) {
     console.error("Failed to store waitlist signup:", err);
-    return NextResponse.json(
-      { error: "Something went wrong. Please try again." },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 });
   }
-
+  await sendAlerts(lead);
   return NextResponse.json({ ok: true });
 }

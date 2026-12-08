@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CONTACT_EMAIL } from "../kit";
 
 const links = [
   { href: "/#vision", label: "What we build" },
@@ -38,7 +37,7 @@ export default function SiteHeader({ showContact = true }: { showContact?: boole
           ))}
         </nav>
         {showContact && (
-          <a href={`mailto:${CONTACT_EMAIL}`} className="btn-outline hidden md:inline-flex">
+          <a href="/#contact" className="btn-outline hidden md:inline-flex">
             Get in touch
           </a>
         )}
@@ -64,7 +63,7 @@ export default function SiteHeader({ showContact = true }: { showContact?: boole
               {l.label}
             </Link>
           ))}
-          <a href={`mailto:${CONTACT_EMAIL}`} className="btn-outline mt-4 w-full">
+          <a href="/#contact" className="btn-outline mt-4 w-full">
             Get in touch
           </a>
         </nav>
