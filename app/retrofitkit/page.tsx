@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
+import D1Explainer3D from "../components/D1Explainer3D";
 import ReserveForm from "../components/ReserveForm";
 import { BATCH_SIZE, DEPOSIT, EEG_ADDON, KIT_NAME, PRICE, SHIPPING_WINDOW, UNITS_LEFT } from "../kit";
 
@@ -75,6 +76,7 @@ export default function RetrofitKitPage() {
           <nav aria-label="On this page" className="-mr-5 flex flex-1 overflow-x-auto md:mr-0 md:justify-end">
             {[
               ["#overview", "Overview"],
+              ["#in-3d", "In 3D"],
               ["#safety", "Safety"],
               ["#specs", "Specs"],
               ["#faq", "FAQ"],
@@ -151,6 +153,18 @@ export default function RetrofitKitPage() {
         </section>
 
         {/* Safety */}
+        <section id="in-3d" className="scroll-mt-28 border-t border-line">
+          <div className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-[72px]">
+            <h2 className="h2">See how it fits</h2>
+            <p className="mt-3 max-w-[620px] text-base leading-[26px] text-muted">
+              Four clip-on parts and a headband on a 3D scan of a real powered chair. Drag to turn it, pick a part, or run a safety case.
+            </p>
+          </div>
+          <div className="mx-auto max-w-[1280px] md:px-0">
+            <D1Explainer3D />
+          </div>
+        </section>
+
         <section id="safety" className="mx-auto flex max-w-site flex-col gap-8 px-5 py-16 md:flex-row md:gap-14 md:px-8 md:py-[72px]">
           <div className="flex flex-col gap-3 md:flex-[1_1_380px]">
             <h2 className="h2">It brakes before you hit something</h2>
