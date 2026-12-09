@@ -97,8 +97,8 @@ export default function RetrofitKitPage() {
         <section id="overview" className="mx-auto flex max-w-site flex-col gap-8 px-5 pb-16 pt-6 md:flex-row md:items-center md:gap-14 md:px-8 md:pb-[72px] md:pt-10">
           <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-raised md:min-w-0 md:max-w-[480px] md:flex-[1_1_480px]">
             <video
-              src="/d1-concept-v2.mp4"
-              poster="/d1-concept-v2.jpg"
+              src="/d1-concept-v3.mp4"
+              poster="/d1-concept-v3.jpg"
               autoPlay
               muted
               loop
