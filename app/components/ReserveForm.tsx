@@ -43,7 +43,7 @@ export default function ReserveForm() {
           You&apos;re on the list
         </div>
         <p className="text-base leading-[26px]">
-          We&apos;ve saved your place. We&apos;ll email you a link to pay the deposit and confirm your kit.
+          We&apos;ve saved your place. We&apos;ll email you a payment link to confirm your kit.
         </p>
       </div>
     );
@@ -69,10 +69,10 @@ export default function ReserveForm() {
         </select>
       </label>
       <label className="flex flex-col gap-1.5 text-sm">
-        Control band
+        Control
         <select name="band" className={field}>
-          <option>EMG (included)</option>
-          <option>{`EMG + EEG (+${EEG_ADDON})`}</option>
+          <option>Armband control (included)</option>
+          <option>{`Armband + mind control (+${EEG_ADDON})`}</option>
         </select>
       </label>
       <label className="flex flex-col gap-1.5 text-sm sm:col-span-2">
@@ -95,7 +95,7 @@ export default function ReserveForm() {
         disabled={status === "submitting"}
         className="btn-primary w-full disabled:opacity-60 sm:col-span-2 sm:w-auto sm:justify-self-start"
       >
-        {status === "submitting" ? "Saving…" : "Reserve my place"}
+        {status === "submitting" ? "Saving…" : "Pre-order"}
       </button>
     </form>
   );

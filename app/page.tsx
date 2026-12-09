@@ -5,7 +5,7 @@ import ContactForm from "./components/ContactForm";
 import SignalStrip from "./components/SignalStrip";
 import DemoGallery, { type Demo } from "./components/DemoGallery";
 import { formatDate, getUpdates } from "./lib/updates";
-import { DEPOSIT, KIT_NAME, PRICE } from "./kit";
+import { KIT_NAME, PRICE } from "./kit";
 
 
 const demos: Demo[] = [
@@ -141,10 +141,10 @@ export default async function HomePage() {
             </div>
             <div className="flex flex-[0_1_260px] flex-col items-start gap-1">
               <div className="text-base">
-                <strong>{PRICE}</strong> founding batch price · {DEPOSIT} refundable deposit
+                <strong>{PRICE}</strong> founding batch price · full refund until it ships
               </div>
               <div className="flex gap-4">
-                <Link href="/retrofitkit#reserve" className="link font-bold">Reserve</Link>
+                <Link href="/retrofitkit#reserve" className="link font-bold">Pre-order</Link>
                 <Link href="/retrofitkit" className="link">Learn more</Link>
               </div>
             </div>

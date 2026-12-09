@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { clean, isBot, isEmail, saveLead, sendAlerts } from "../../lib/leads";
 
 // Stores a D1 founding-batch reservation request and alerts the team. Payment
-// of the deposit is not taken here yet: connect a checkout (e.g. a Stripe Payment Link) next.
+// is not taken here yet: connect a checkout (e.g. a Stripe Payment Link) next.
 export async function POST(req: NextRequest) {
   let body: Record<string, unknown>;
   try {
@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
     type: "reserve" as const,
     name,
     email,
-    details: { "Use it with": clean(body.useWith), "Control band": clean(body.band), "Make and model": clean(body.model) },
+    details: { "Use it with": clean(body.useWith), "Control": clean(body.band), "Make and model": clean(body.model) },
     page: "/retrofitkit",
   };
   try {
