@@ -1,16 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Schibsted_Grotesk, Fragment_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const sans = Schibsted_Grotesk({
-  subsets: ["latin"],
+// Fonts are bundled with the site (not fetched from Google at build time,
+// which made Vercel builds fail intermittently).
+const sans = localFont({
+  src: "./fonts/SchibstedGrotesk.woff2",
   variable: "--font-sans",
-  weight: ["400", "500", "700"],
+  weight: "400 900",
   display: "swap",
 });
 
-const mono = Fragment_Mono({
-  subsets: ["latin"],
+const mono = localFont({
+  src: "./fonts/FragmentMono.woff2",
   variable: "--font-mono",
   weight: "400",
   display: "swap",
