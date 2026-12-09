@@ -93,8 +93,18 @@ export default function RetrofitKitPage() {
       <main className="pb-24 md:pb-0">
         {/* Hero */}
         <section id="overview" className="mx-auto flex max-w-site flex-col gap-8 px-5 pb-16 pt-6 md:flex-row md:items-center md:gap-14 md:px-8 md:pb-[72px] md:pt-10">
-          <div role="img" aria-label="Product photo placeholder: D1 fitted over a powered chair's joystick" className="placeholder-media aspect-[5/4] w-full md:min-w-0 md:flex-[1_1_560px]">
-            [Product photo: D1 on a chair, three-quarter view]
+          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-raised md:min-w-0 md:max-w-[480px] md:flex-[1_1_480px]">
+            <video
+              src="/d1-concept.mp4"
+              poster="/d1-concept.jpg"
+              autoPlay
+              muted
+              loop
+              playsInline
+              aria-label="Concept video: a person drives a powered chair fitted with D1, wearing the headband, from the living room out to the garden"
+              className="h-full w-full object-cover object-[center_40%]"
+            />
+            <span className="absolute left-3 top-3 rounded-full bg-white/85 px-2.5 py-1 font-mono text-[12px] text-ink">Concept</span>
           </div>
           <div className="flex flex-col items-start gap-5 md:flex-[1_1_360px]">
             <h1 className="text-[44px] font-bold leading-none tracking-[-0.03em] md:text-[56px]">{KIT_NAME}</h1>
