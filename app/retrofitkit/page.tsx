@@ -3,14 +3,15 @@ import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import D1Explainer3D from "../components/D1Explainer3D";
 import ReserveForm from "../components/ReserveForm";
-import { BATCH_SIZE, EEG_ADDON, KIT_NAME, PRICE, SHIPPING_WINDOW, UNITS_LEFT } from "../kit";
+import FitCheckForm from "../components/FitCheckForm";
+import { BATCH_SIZE, DEPOSIT, EEG_ADDON, KIT_NAME, PRICE, SHIPPING_WINDOW, UNITS_LEFT } from "../kit";
 
 export const metadata: Metadata = {
   title: `${KIT_NAME} retrofit kit — Mind Interface Company`,
   description: `Hands-free drive for anything with a joystick. Founding batch ${PRICE}, fully refundable until it ships.`,
   openGraph: {
     title: `${KIT_NAME}: hands-free drive for anything with a joystick`,
-    description: `Founding batch of ${BATCH_SIZE}. Pre-order now, fully refundable until it ships.`,
+    description: `Founding batch of ${BATCH_SIZE}. Reserve with a ${DEPOSIT} deposit, fully refundable until it ships.`,
   },
 };
 
@@ -35,7 +36,7 @@ const specs: [string, string][] = [
 const faqs = [
   {
     q: "Will it fit mine?",
-    a: "It's designed for standard proportional joysticks. Tell us the make and model when you order and we'll confirm it fits before we ship. If it doesn't, you get a full refund.",
+    a: "It's designed for standard proportional joysticks. Send us a photo of yours with the fit check above and we'll tell you before you pay anything. If it turns out not to fit, you get a full refund.",
   },
   {
     q: "Armband or mind control?",
@@ -43,7 +44,7 @@ const faqs = [
   },
   {
     q: "Can I get a refund?",
-    a: `Yes. Paying in full secures one of the ${BATCH_SIZE} founding-batch kits. Ask for your money back any time before your kit ships and you get all of it.`,
+    a: `Yes. The ${DEPOSIT} deposit holds one of the ${BATCH_SIZE} founding-batch kits. Ask for it back any time before your kit ships and you get all of it.`,
   },
   {
     q: "Why is the founding batch cheaper?",
@@ -128,11 +129,14 @@ export default function RetrofitKitPage() {
                 Founding batch price, first {BATCH_SIZE} units only. <strong className="text-ink">{UNITS_LEFT} left.</strong>{" "}
                 Includes armband control; mind control +{EEG_ADDON}.
               </p>
-              <p className="text-[15px] leading-[22px] text-muted">Pay in full to secure your kit.</p>
+              <p className="text-[15px] leading-[22px] text-muted">Reserve with a {DEPOSIT} deposit. Pay the rest before your kit ships.</p>
             </div>
-            <a href="#reserve" className="btn-primary w-full sm:w-auto">Pre-order</a>
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <a href="#reserve" className="btn-primary w-full sm:w-auto">Reserve for {DEPOSIT}</a>
+              <a href="#fit" className="btn-outline w-full sm:w-auto">Check if it fits</a>
+            </div>
             <ul className="flex w-full flex-col gap-2 border-t border-line pt-4 text-[15px]">
-              <li>Full refund any time until your kit ships</li>
+              <li>Deposit fully refundable until your kit ships</li>
               <li>Estimated shipping {SHIPPING_WINDOW}</li>
               <li>Fits standard joysticks, no tools or rewiring</li>
             </ul>
@@ -235,17 +239,29 @@ export default function RetrofitKitPage() {
           </div>
         </section>
 
+        {/* Fit check */}
+        <section id="fit" className="scroll-mt-28 mx-auto flex max-w-site flex-col gap-8 px-5 pt-16 md:flex-row md:gap-14 md:px-8 md:pt-[72px]">
+          <div className="flex flex-col gap-3 md:flex-[1_1_380px]">
+            <h2 className="h2">Will it fit your chair?</h2>
+            <p className="text-[17px] leading-[27px]">Send us a photo of your joystick. We&apos;ll tell you if {KIT_NAME} fits, usually within a day.</p>
+            <p className="text-[15px] leading-6 text-muted">Free, and you don&apos;t need to reserve first.</p>
+          </div>
+          <div className="min-w-0 md:flex-[1_1_480px]">
+            <FitCheckForm />
+          </div>
+        </section>
+
         {/* Reserve */}
         <section id="reserve" className="mx-auto flex max-w-site flex-col gap-8 px-5 py-16 md:flex-row md:gap-14 md:px-8 md:py-[72px]">
           <div className="flex flex-col gap-3 md:flex-[1_1_380px]">
-            <h2 className="h2">Pre-order a founding-batch kit</h2>
+            <h2 className="h2">Reserve a founding-batch kit</h2>
             <p className="inline-flex items-center gap-2 text-[17px] font-bold">
               <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-accent" />
               {UNITS_LEFT} of {BATCH_SIZE} left
             </p>
-            <p className="text-[17px] leading-[27px]">Pay {PRICE} in full to secure your kit (+{EEG_ADDON} with mind control).</p>
+            <p className="text-[17px] leading-[27px]">A {DEPOSIT} deposit holds your kit. Pay the rest of the {PRICE} (+{EEG_ADDON} with mind control) before it ships.</p>
             <p className="text-[15px] leading-6 text-muted">
-              Changed your mind? Ask any time before your kit ships and we refund you in full.
+              Changed your mind? Ask any time before your kit ships and we refund your deposit in full.
             </p>
           </div>
           <div className="min-w-0 md:flex-[1_1_480px]">
@@ -260,9 +276,9 @@ export default function RetrofitKitPage() {
             <li>Sensing has limits. It may not detect [e.g. glass, thin objects, some surfaces in heavy rain]. Stay aware of your surroundings.</li>
             <li>
               {KIT_NAME} is in development. Specifications and timing may change before shipping. Founding batch price {PRICE} (mind control +{EEG_ADDON}),
-              limited to {BATCH_SIZE} units and paid in full at order.
+              limited to {BATCH_SIZE} units, reserved with a {DEPOSIT} deposit.
             </li>
-            <li>Your payment is fully refundable on request until your kit ships. [Link to order terms]</li>
+            <li>Your deposit is fully refundable on request until your kit ships.</li>
           </ol>
         </section>
       </main>
@@ -271,10 +287,10 @@ export default function RetrofitKitPage() {
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white px-5 py-3 md:hidden">
         <div className="flex items-center justify-between gap-4">
           <div className="text-sm leading-5">
-            <div className="font-bold">{KIT_NAME} · {PRICE}</div>
+            <div className="font-bold">{KIT_NAME} · {DEPOSIT} deposit</div>
             <div className="text-muted">{UNITS_LEFT} of {BATCH_SIZE} left</div>
           </div>
-          <a href="#reserve" className="btn-primary">Pre-order</a>
+          <a href="#reserve" className="btn-primary">Reserve</a>
         </div>
       </div>
 
