@@ -52,10 +52,22 @@ const faqs = [
   { q: "Where do you ship?", a: "[Shipping regions]" },
 ];
 
-function Feature({ title, text, media, reverse = false }: { title: string; text: string; media: string; reverse?: boolean }) {
+function Feature({ title, text, video, alt, reverse = false }: { title: string; text: string; video: string; alt: string; reverse?: boolean }) {
   return (
-    <div className={`flex flex-col gap-6 md:items-center md:gap-12 ${reverse ? "md:flex-row-reverse" : "md:flex-row"}`}>
-      <div role="img" aria-label={`Photo placeholder: ${media}`} className="aspect-[3/2] w-full rounded-xl bg-line md:flex-[1_1_480px]" />
+    <div className={`flex flex-col gap-6 md:items-center md:gap-16 ${reverse ? "md:flex-row-reverse" : "md:flex-row"}`}>
+      <div className="aspect-[4/5] w-full overflow-hidden rounded-xl bg-line md:max-w-[440px] md:flex-[1_1_440px]">
+        <video
+          src={`${video}.mp4`}
+          poster={`${video}.jpg`}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label={alt}
+          className="h-full w-full object-cover"
+        />
+      </div>
       <div className="flex flex-col gap-2.5 md:flex-[1_1_340px]">
         <h3 className="text-[22px] font-bold leading-[28px] tracking-[-0.01em] md:text-2xl">{title}</h3>
         <p className="text-base leading-[26px] text-muted">{text}</p>
@@ -106,7 +118,6 @@ export default function RetrofitKitPage() {
               aria-label="Concept video: a person drives a powered chair fitted with D1, wearing the headband, from the living room out to the garden"
               className="h-full w-full object-cover object-[center_40%]"
             />
-            <span className="absolute left-3 top-3 rounded-full bg-white/85 px-2.5 py-1 font-mono text-[12px] text-ink">Concept</span>
           </div>
           <div className="flex flex-col items-start gap-5 md:flex-[1_1_360px]">
             <h1 className="text-[44px] font-bold leading-none tracking-[-0.03em] md:text-[56px]">{KIT_NAME}</h1>
@@ -141,12 +152,14 @@ export default function RetrofitKitPage() {
             <Feature
               title="Steer with muscle or mind"
               text="Choose armband control, which reads small muscle movements, or mind control, which reads brain signals and needs no movement at all. A short setup learns your signals."
-              media="control band being worn"
+              video="/d1-loop-headband"
+              alt="Close-up of a man in a wheelchair wearing the mind-control headband"
             />
             <Feature
               title="Clips on. Nothing rewired."
               text="The actuator clamps over the joystick you already have and moves it for you. Take it off and the joystick works exactly as before."
-              media="actuator clamped over a joystick"
+              video="/d1-loop-actuator"
+              alt="Close-up of the actuator clamped beside a wheelchair joystick"
               reverse
             />
           </div>
