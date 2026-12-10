@@ -64,9 +64,9 @@ export async function saveLead(lead: Lead, userAgent = "") {
 
 const LABEL: Record<LeadType, string> = {
   contact: "New enquiry",
-  reserve: "New D1 reservation",
+  reserve: "New D-1 reservation",
   waitlist: "New waitlist signup",
-  fit: "New D1 fit check",
+  fit: "New D-1 fit check",
 };
 
 function summary(lead: Lead) {
