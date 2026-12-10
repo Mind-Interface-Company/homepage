@@ -57,10 +57,9 @@ input[type=range]{width:160px;accent-color:var(--ink)}
 <button data-k="cap" aria-pressed="false">Joystick</button>
 <button data-k="pods" aria-pressed="false">Sensors</button>
 <button data-k="hub" aria-pressed="false">Back hub</button>
-<button data-k="cables" aria-pressed="false">Cables</button>
 </div>
 <div class="info">
-<h2 id="pname">Four clip-on parts and a headband, nothing opened or cut</h2>
+<h2 id="pname">Three clip-on parts and a headband, nothing opened or cut</h2>
 <p id="pdesc">Orange marks the kit, fitted to a 3D scan of a real powered chair. Pick a part to see it alone.</p>
 <p class="mono" id="psize"></p>
 </div>
@@ -247,8 +246,7 @@ function buildKit(THREE, fit) {
       { key: 'headset', objs: [headset], ex: [0, 0.25, 0] },
       { key: 'cap', objs: [cap], ex: [-0.2, 0.12, 0.14] },
       { key: 'pods', objs: [podL, podR], ex: [0.24, -0.06, 0.08], ex2: [-0.26, -0.12, -0.06] },
-      { key: 'hub', objs: [hub], ex: [0, 0.02, -0.3] },
-      { key: 'cables', objs: [cableL, cableR], ex: [0, -0.14, -0.08] }
+      { key: 'hub', objs: [hub], ex: [0, 0.02, -0.3] }
     ] };
 }
 if (typeof module !== 'undefined') module.exports = buildKit;
@@ -332,7 +330,7 @@ cap:['Joystick cap','Clamps around the joystick box with padded side jaws. Two s
 pods:['Sensor pod','One under each armrest. A small lidar underneath, a depth camera angled down at the floor, and two ultrasound sensors on the outer face.'],
 hub:['Back hub','Straps to the back canes. Holds the computer and its own battery, a rear lidar on top, a rear camera, ultrasound and the stop button. It takes no power from the chair.'],
 cables:['Cables','One run under each armrest from pod to hub, plus the short lead on the joystick cap. These are the only wires.']},scan:{
-all:['Four clip-on parts and a headband, nothing opened or cut','Orange marks the kit, fitted to a 3D scan of a real powered chair. Pick a part to see it alone.'],
+all:['Three clip-on parts and a headband, nothing opened or cut','Orange marks the kit, fitted to a 3D scan of a real powered chair. Pick a part to see it alone.'],
 headset:['Mind-control headband','Wireless, so no cable runs from the head to the chair. Nine dry electrodes on two bands, with the radio and battery at the back.'],
 cap:['Joystick unit','A sleeve that drops over the joystick box and hooks under it. Two small motors push a collar on the stick, the buttons stay visible through the window, and the knob stays free for a carer. The chin under the front carries this side\'s lidar, depth camera and ultrasound.'],
 pods:['Armrest pod','Straps under the front of the left armrest pad. Lidar underneath, a depth camera angled at the floor, ultrasound on the outer face. The joystick side needs no pod, because the joystick arm fills the space under that armrest and the joystick unit carries those sensors.'],
@@ -392,7 +390,7 @@ const G={};['joystick_unit','joystick_collar','armrest_pod','back_hub','cables']
 const ms=[];root.traverse(o=>{if(o.isMesh)ms.push(o);});
 ms.forEach(o=>{let n=o;while(n&&!(n.name&&n.name.indexOf('__')>0))n=n.parent;if(!n)return;const q=n.name.split('__');if(!G[q[0]])return;o.material=S.K.mat[q[1]]||S.K.mat.kit;o.castShadow=true;o.receiveShadow=true;G[q[0]].attach(o);});
 const piv=new THREE.Group();piv.position.fromArray(CAD.stick);piv.rotation.order='YXZ';piv.rotation.set(-CAD.pitch*Math.PI/180,CAD.yaw*Math.PI/180,0);const tl=new THREE.Group();piv.add(tl);piv.updateMatrixWorld(true);tl.attach(G.joystick_collar);G.joystick_unit.add(piv);
-[{key:'cap',objs:[G.joystick_unit],ex:[-0.22,0.1,0.18]},{key:'pods',objs:[G.armrest_pod],ex:[0.24,-0.08,0.12]},{key:'hub',objs:[G.back_hub],ex:[0,0.06,-0.32]},{key:'cables',objs:[G.cables],ex:[0,-0.16,-0.06]}].forEach(p=>{p.objs.forEach(o=>{o.userData.home=o.position.clone();o.userData.ex=new THREE.Vector3().fromArray(p.ex);S.g.add(o);});S.K.parts.push(p);});
+[{key:'cap',objs:[G.joystick_unit],ex:[-0.22,0.1,0.18]},{key:'pods',objs:[G.armrest_pod],ex:[0.24,-0.08,0.12]},{key:'hub',objs:[G.back_hub],ex:[0,0.06,-0.32]}].forEach(p=>{p.objs.forEach(o=>{o.userData.home=o.position.clone();o.userData.ex=new THREE.Vector3().fromArray(p.ex);S.g.add(o);});S.K.parts.push(p);});
 S.cap={userData:{pivot:tl}};window.__kitReady=true;if(mode==='scan'){cap=S.cap;if(!demo){select(sel);if(!scan)setStatus('Loading the scanned chair…',false);}}},undefined,function(){if(mode==='scan')setStatus('The kit model did not load. Reload the page to try again.',false);});
 let last=performance.now();
 function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;if(demo)stepDemo(dt);
