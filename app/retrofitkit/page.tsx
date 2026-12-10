@@ -4,6 +4,7 @@ import SiteFooter from "../components/SiteFooter";
 import D1Explainer3D from "../components/D1Explainer3D";
 import ReserveForm from "../components/ReserveForm";
 import FitCheckForm from "../components/FitCheckForm";
+import D1NavSim from "../components/D1NavSim";
 import { BATCH_SIZE, DEPOSIT, EEG_ADDON, KIT_NAME, PRICE, SHIPPING_WINDOW, UNITS_LEFT } from "../kit";
 
 export const metadata: Metadata = {
@@ -22,6 +23,19 @@ const safety = [
   { title: "Joystick override", text: "You or a companion can take over by hand at any time." },
 ];
 
+const forUser = [
+  { title: "Go where you want, when you want", text: "No waiting for someone to push or steer. Drive yourself, room to room and out the door." },
+  { title: "It learns your home", text: "Its lidar maps the rooms as you move around. Then pick where you want to go and it drives you there." },
+  { title: "You stay in charge", text: "Change your mind, stop, or take over with your own signals at any point." },
+];
+
+const forCarer = [
+  { title: "Time back in your day", text: "They can get to the bedroom or the garden on their own while you cook, work or rest." },
+  { title: "Peace of mind from the next room", text: "D1 slows and stops for people, objects and edges, whatever it's told to do." },
+  { title: "Take over any time", text: "Grab the joystick or press the stop button and D1 stops driving at once." },
+  { title: "On and off in minutes", text: "It clamps on with no tools and no rewiring. Take it off and the chair works as before." },
+];
+
 const specs: [string, string][] = [
   ["Control", `Armband control (included) or mind control (+${EEG_ADDON})`],
   ["Commands", "[e.g. forward, left, right, stop]"],
@@ -37,6 +51,10 @@ const faqs = [
   {
     q: "Will it fit mine?",
     a: "It's designed for standard proportional joysticks. Send us a photo of yours with the fit check above and we'll tell you before you pay anything. If it turns out not to fit, you get a full refund.",
+  },
+  {
+    q: "I'm a carer. How involved do I need to be?",
+    a: "Mostly at the start. We help you fit the kit and run a short setup that learns their signals, and you charge it overnight like a phone. After that you only step in if you want to: grab the joystick or press the stop button and D1 stops driving at once.",
   },
   {
     q: "Armband or mind control?",
@@ -89,6 +107,7 @@ export default function RetrofitKitPage() {
           <nav aria-label="On this page" className="-mr-5 flex flex-1 overflow-x-auto md:mr-0 md:justify-end">
             {[
               ["#overview", "Overview"],
+              ["#at-home", "At home"],
               ["#in-3d", "In 3D"],
               ["#safety", "Safety"],
               ["#specs", "Specs"],
@@ -169,12 +188,52 @@ export default function RetrofitKitPage() {
           </div>
         </section>
 
+        {/* Independence and carers */}
+        <section id="at-home" className="scroll-mt-28 border-t border-line">
+          <div className="mx-auto flex max-w-site flex-col gap-12 px-5 py-16 md:px-8 md:py-[72px]">
+            <div className="flex max-w-[680px] flex-col gap-3">
+              <h2 className="h2">More freedom for them. More time for you.</h2>
+              <p className="text-[17px] leading-[27px]">
+                {KIT_NAME} lets the person in the chair get around on their own, and gives the people who help them time and peace of mind.
+              </p>
+            </div>
+            <div className="grid gap-10 md:grid-cols-2 md:gap-14">
+              {[
+                ["For the person in the chair", forUser],
+                ["For the people who help", forCarer],
+              ].map(([heading, items]) => (
+                <div key={heading as string} className="flex flex-col gap-5">
+                  <h3 className="inline-flex items-center gap-2 text-[15px] font-bold uppercase tracking-[0.06em] text-muted">
+                    <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-accent" />
+                    {heading as string}
+                  </h3>
+                  {(items as { title: string; text: string }[]).map((b) => (
+                    <div key={b.title} className="flex flex-col gap-1 border-t border-line pt-4">
+                      <div className="text-[19px] font-bold leading-6">{b.title}</div>
+                      <p className="text-base leading-[26px] text-muted">{b.text}</p>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-col gap-4">
+              <div className="flex max-w-[680px] flex-col gap-2">
+                <h3 className="text-[22px] font-bold leading-[28px] tracking-[-0.01em] md:text-2xl">Watch it get around a flat</h3>
+                <p className="text-base leading-[26px] text-muted">
+                  The lidar maps the rooms as it goes. Send it somewhere, then get in its way: it slows, stops, and waits or finds a way around.
+                </p>
+              </div>
+              <D1NavSim />
+            </div>
+          </div>
+        </section>
+
         {/* Safety */}
         <section id="in-3d" className="scroll-mt-28 border-t border-line">
           <div className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-[72px]">
             <h2 className="h2">See how it fits</h2>
             <p className="mt-3 max-w-[620px] text-base leading-[26px] text-muted">
-              Four clip-on parts and a headband on a 3D scan of a real powered chair. Drag to turn it, pick a part, or run a safety case.
+              Three clip-on parts and a headband on a 3D scan of a real powered chair. Drag to turn it, pick a part, or run a safety case.
             </p>
           </div>
           <div className="mx-auto max-w-[1280px] md:px-0">
