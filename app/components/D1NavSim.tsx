@@ -217,6 +217,7 @@ export default function D1NavSim() {
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext("2d")!;
     let raf = 0, visible = false, lastT = 0;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const s = {
       x: 1.8, y: 2.0, th: 0, v: 0,
       goal: GOALS[0], path: [] as [number, number][], wp: 1,
@@ -271,12 +272,23 @@ export default function D1NavSim() {
     replan();
 
     const resize = () => {
-      const w = canvas.clientWidth, dpr = Math.min(2, window.devicePixelRatio || 1);
+      const w = canvas.clientWidth, dpr = Math.min(1.5, window.devicePixelRatio || 1);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(((w * H) / W) * dpr);
       bg = paintPlan(canvas.width, canvas.height);
+      mapLayer = document.createElement("canvas");
+      mapLayer.width = canvas.width; mapLayer.height = canvas.height;
+      for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) if (s.mapped[j * GW + i]) markDot(i, j);
     };
     let bg: HTMLCanvasElement | null = null;
+    let mapLayer: HTMLCanvasElement | null = null;
+    // the lidar's map is kept on its own layer and only drawn to when a new spot is seen
+    const markDot = (i: number, j: number) => {
+      if (!mapLayer) return;
+      const m = mapLayer.getContext("2d")!, k = mapLayer.width / W, d = Math.max(1.5, 0.05 * k);
+      m.fillStyle = "rgba(255,79,0,0.55)";
+      m.fillRect((i + 0.5) * CELL * k - d / 2, (j + 0.5) * CELL * k - d / 2, d, d);
+    };
     resize();
     window.addEventListener("resize", resize);
 
@@ -332,7 +344,7 @@ export default function D1NavSim() {
         const d = rayHit(a);
         if (d < 5) {
           const i = Math.floor((s.x + Math.cos(a) * (d + 0.03)) / CELL), j = Math.floor((s.y + Math.sin(a) * (d + 0.03)) / CELL);
-          if (i >= 0 && j >= 0 && i < GW && j < GH) s.mapped[j * GW + i] = 1;
+          if (i >= 0 && j >= 0 && i < GW && j < GH && !s.mapped[j * GW + i]) { s.mapped[j * GW + i] = 1; markDot(i, j); }
         }
       }
 
@@ -400,14 +412,10 @@ export default function D1NavSim() {
       if (bg) ctx.drawImage(bg, 0, 0);
 
       // what the lidar has mapped so far: a light point cloud on the surfaces
-      ctx.fillStyle = "rgba(255,79,0,0.55)";
-      const dot = Math.max(1.5, P(0.05));
-      for (let j = 0; j < GH; j++)
-        for (let i = 0; i < GW; i++)
-          if (s.mapped[j * GW + i]) ctx.fillRect(P((i + 0.5) * CELL) - dot / 2, P((j + 0.5) * CELL) - dot / 2, dot, dot);
+      if (mapLayer) ctx.drawImage(mapLayer, 0, 0);
 
       // goal marker
-      const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 300);
+      const pulse = calm ? 0.5 : 0.5 + 0.5 * Math.sin(performance.now() / 300);
       ctx.fillStyle = `rgba(255,79,0,${0.10 + 0.08 * pulse})`;
       ctx.beginPath(); ctx.arc(P(s.goal.x), P(s.goal.y), P(0.36 + 0.06 * pulse), 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = "#ff4f00"; ctx.lineWidth = Math.max(1.5, P(0.035));
@@ -436,19 +444,18 @@ export default function D1NavSim() {
       }
       ctx.closePath(); ctx.fill();
       ctx.fillStyle = "rgba(255,79,0,0.9)";
-      for (let a = 0; a < 72; a++) {
-        const ang = (a / 72) * Math.PI * 2, d = rayHit(ang);
+      for (let a = 0; a < 48; a++) {
+        const ang = (a / 48) * Math.PI * 2, d = rayHit(ang);
         if (d < 5) { ctx.beginPath(); ctx.arc(P(s.x + Math.cos(ang) * d), P(s.y + Math.sin(ang) * d), Math.max(1.2, P(0.03)), 0, Math.PI * 2); ctx.fill(); }
       }
 
-      const shadow = (blur: number, oy: number) => { ctx.shadowColor = "rgba(20,20,20,0.28)"; ctx.shadowBlur = P(blur); ctx.shadowOffsetX = P(oy * 0.5); ctx.shadowOffsetY = P(oy); };
-      const noShadow = () => { ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0; };
+      // Blurred canvas shadows every frame are heavy on some graphics cards (they made screens flicker),
+      // so moving things get a flat, offset shadow instead. The static plan keeps its soft shadows.
 
       // boxes: cardboard with tape
       for (const b of s.boxes) {
-        shadow(0.12, 0.06);
+        ctx.fillStyle = "rgba(30,25,20,0.18)"; ctx.beginPath(); ctx.roundRect(P(b.x - BOX + 0.04), P(b.y - BOX + 0.07), P(BOX * 2), P(BOX * 2), P(0.05)); ctx.fill();
         ctx.fillStyle = "#c9975e"; ctx.beginPath(); ctx.roundRect(P(b.x - BOX), P(b.y - BOX), P(BOX * 2), P(BOX * 2), P(0.03)); ctx.fill();
-        noShadow();
         ctx.fillStyle = "#b5844d"; ctx.fillRect(P(b.x - BOX), P(b.y - 0.02), P(BOX * 2), P(0.04));
         ctx.fillStyle = "rgba(240,225,190,0.85)"; ctx.fillRect(P(b.x - 0.06), P(b.y - BOX), P(0.12), P(BOX * 2));
       }
@@ -457,9 +464,8 @@ export default function D1NavSim() {
       for (const p of s.people) {
         const a = Math.atan2(p.vy, p.vx);
         ctx.save(); ctx.translate(P(p.x), P(p.y)); ctx.rotate(a);
-        shadow(0.15, 0.08);
+        ctx.fillStyle = "rgba(30,25,20,0.16)"; ctx.beginPath(); ctx.ellipse(P(0.04), P(0.06), P(0.16), P(0.29), 0, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "#3d5a80"; ctx.beginPath(); ctx.ellipse(0, 0, P(0.14), P(0.27), 0, 0, Math.PI * 2); ctx.fill();
-        noShadow();
         ctx.fillStyle = "#e0b48f"; ctx.beginPath(); ctx.arc(P(0.02), 0, P(0.11), 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "#3a2a20"; ctx.beginPath(); ctx.arc(-P(0.01), 0, P(0.095), Math.PI * 0.5, Math.PI * 1.5); ctx.fill();
         ctx.restore();
@@ -473,9 +479,8 @@ export default function D1NavSim() {
       ctx.fillStyle = zg; ctx.beginPath(); ctx.roundRect(P(0.45), -P(R + 0.05), P(STOP + 0.35), P((R + 0.05) * 2), P(0.08)); ctx.fill();
 
       // the wheelchair from above, kit in orange
-      shadow(0.2, 0.1);
+      ctx.fillStyle = "rgba(30,25,20,0.18)"; ctx.beginPath(); ctx.roundRect(-P(0.38), -P(0.34), P(0.8), P(0.74), P(0.14)); ctx.fill();
       ctx.fillStyle = "#2c2f33"; ctx.beginPath(); ctx.roundRect(-P(0.36), -P(0.29), P(0.72), P(0.58), P(0.1)); ctx.fill();
-      noShadow();
       ctx.fillStyle = "#16181a"; // rear wheels and front casters
       ctx.beginPath(); ctx.roundRect(-P(0.38), -P(0.37), P(0.46), P(0.09), P(0.04)); ctx.fill();
       ctx.beginPath(); ctx.roundRect(-P(0.38), P(0.28), P(0.46), P(0.09), P(0.04)); ctx.fill();
@@ -498,11 +503,14 @@ export default function D1NavSim() {
       ctx.restore();
     };
 
+    // 30 frames a second is plenty for this, and halves the work
     const frame = (t: number) => {
+      raf = requestAnimationFrame(frame);
+      if (!visible) return;
+      if (lastT && t - lastT < 31) return;
       const dt = Math.min(0.05, (t - (lastT || t)) / 1000);
       lastT = t;
-      if (visible) { step(dt); draw(); }
-      raf = requestAnimationFrame(frame);
+      step(dt); draw();
     };
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; lastT = 0; }, { threshold: 0.2 });
     io.observe(canvas);
