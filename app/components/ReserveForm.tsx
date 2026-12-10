@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { EEG_ADDON } from "../kit";
+import { DEPOSIT, EEG_ADDON } from "../kit";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -43,7 +43,7 @@ export default function ReserveForm() {
           You&apos;re on the list
         </div>
         <p className="text-base leading-[26px]">
-          We&apos;ve saved your place. We&apos;ll email you a payment link to confirm your kit.
+          We&apos;ve saved your place. We&apos;ll email you a link to pay your {DEPOSIT} deposit and confirm your kit.
         </p>
       </div>
     );
@@ -95,7 +95,7 @@ export default function ReserveForm() {
         disabled={status === "submitting"}
         className="btn-primary w-full disabled:opacity-60 sm:col-span-2 sm:w-auto sm:justify-self-start"
       >
-        {status === "submitting" ? "Saving…" : "Pre-order"}
+        {status === "submitting" ? "Saving…" : `Reserve for ${DEPOSIT}`}
       </button>
     </form>
   );

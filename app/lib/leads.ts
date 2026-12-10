@@ -5,7 +5,7 @@ import { neon } from "@neondatabase/serverless";
 // and, if configured, Telegram (TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID).
 // Alerts never block or fail a submission: the row is what matters.
 
-export type LeadType = "contact" | "reserve" | "waitlist";
+export type LeadType = "contact" | "reserve" | "waitlist" | "fit";
 
 export type Lead = {
   type: LeadType;
@@ -66,6 +66,7 @@ const LABEL: Record<LeadType, string> = {
   contact: "New enquiry",
   reserve: "New D1 reservation",
   waitlist: "New waitlist signup",
+  fit: "New D1 fit check",
 };
 
 function summary(lead: Lead) {
@@ -83,7 +84,9 @@ function summary(lead: Lead) {
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
-async function emailAlert(lead: Lead) {
+export type Attachment = { filename: string; content: string }; // base64
+
+async function emailAlert(lead: Lead, attachments?: Attachment[]) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return;
   const subject = `${LABEL[lead.type]}: ${lead.name || lead.email}${lead.topic ? ` (${lead.topic})` : ""}`;
@@ -97,6 +100,7 @@ async function emailAlert(lead: Lead) {
       reply_to: lead.email,
       subject,
       text,
+      ...(attachments?.length ? { attachments } : {}),
       html: `<pre style="font-family:ui-monospace,Menlo,monospace;font-size:14px;white-space:pre-wrap">${esc(text)}</pre>`,
     }),
   });
@@ -115,8 +119,8 @@ async function telegramAlert(lead: Lead) {
   if (!res.ok) throw new Error(`Telegram ${res.status}: ${await res.text()}`);
 }
 
-export async function sendAlerts(lead: Lead) {
-  const results = await Promise.allSettled([emailAlert(lead), telegramAlert(lead)]);
+export async function sendAlerts(lead: Lead, attachments?: Attachment[]) {
+  const results = await Promise.allSettled([emailAlert(lead, attachments), telegramAlert(lead)]);
   results.forEach((r) => r.status === "rejected" && console.error("Lead alert failed:", r.reason));
 }
 
