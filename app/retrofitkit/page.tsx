@@ -31,8 +31,8 @@ const forUser = [
 
 const forCarer = [
   { title: "Time back in your day", text: "They can get to the bedroom or the garden on their own while you cook, work or rest." },
-  { title: "Peace of mind from the next room", text: "D1 slows and stops for people, objects and edges, whatever it's told to do." },
-  { title: "Take over any time", text: "Grab the joystick or press the stop button and D1 stops driving at once." },
+  { title: "Peace of mind from the next room", text: "D-1 slows and stops for people, objects and edges, whatever it's told to do." },
+  { title: "Take over any time", text: "Grab the joystick or press the stop button and D-1 stops driving at once." },
   { title: "On and off in minutes", text: "It clamps on with no tools and no rewiring. Take it off and the chair works as before." },
 ];
 
@@ -54,7 +54,7 @@ const faqs = [
   },
   {
     q: "I'm a carer. How involved do I need to be?",
-    a: "Mostly at the start. We help you fit the kit and run a short setup that learns their signals, and you charge it overnight like a phone. After that you only step in if you want to: grab the joystick or press the stop button and D1 stops driving at once.",
+    a: "Mostly at the start. We help you fit the kit and run a short setup that learns their signals, and you charge it overnight like a phone. After that you only step in if you want to: grab the joystick or press the stop button and D-1 stops driving at once.",
   },
   {
     q: "Armband or mind control?",
@@ -135,7 +135,7 @@ export default function RetrofitKitPage() {
               muted
               loop
               playsInline
-              aria-label="Concept video: a person drives a powered chair fitted with D1, wearing the headband, from the living room out to the garden"
+              aria-label="Concept video: a person drives a powered chair fitted with D-1, wearing the headband, from the living room out to the garden"
               className="h-full w-full object-cover object-[center_40%]"
             />
           </div>

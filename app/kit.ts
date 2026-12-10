@@ -1,6 +1,6 @@
-// D1 founding batch: edit these numbers in one place.
+// D-1 founding batch: edit these numbers in one place.
 // UNITS_LEFT must match real reservations before this goes live.
-export const KIT_NAME = "D1";
+export const KIT_NAME = "D-1";
 export const PRICE = "S$2,499";
 export const EEG_ADDON = "S$500";
 export const DEPOSIT = "S$199";

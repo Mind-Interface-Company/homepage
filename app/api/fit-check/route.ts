@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { clean, isBot, isEmail, saveLead, sendAlerts } from "../../lib/leads";
 
-// D1 fit check: name, email, chair model and a joystick photo. The lead is
+// D-1 fit check: name, email, chair model and a joystick photo. The lead is
 // saved to the database; the photo is attached to the alert email (not stored).
 const MAX_PHOTO_BYTES = 3_000_000;
 

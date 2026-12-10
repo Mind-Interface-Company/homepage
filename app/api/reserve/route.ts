@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { clean, isBot, isEmail, saveLead, sendAlerts } from "../../lib/leads";
 
-// Stores a D1 founding-batch reservation request and alerts the team. Payment
+// Stores a D-1 founding-batch reservation request and alerts the team. Payment
 // is not taken here yet: connect a checkout (e.g. a Stripe Payment Link) next.
 export async function POST(req: NextRequest) {
   let body: Record<string, unknown>;

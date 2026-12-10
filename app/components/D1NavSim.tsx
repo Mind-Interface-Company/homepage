@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Top-down simulation of D1 driving itself around a mapped flat. The lidar
+// Top-down simulation of D-1 driving itself around a mapped flat. The lidar
 // sweep builds the map as it goes; the chair slows and stops for anything in
 // its path (a person walking past, a box the visitor drops), then waits or
 // finds a way around. Everything here is illustrative, not a recording.
@@ -517,7 +517,7 @@ export default function D1NavSim() {
         ref={canvasRef}
         className="aspect-[3/2] w-full cursor-crosshair rounded-xl border border-line"
         role="img"
-        aria-label="Top-down view of a flat. D1 maps the rooms with its lidar, drives itself between them, and stops for people and objects in its way."
+        aria-label="Top-down view of a flat. D-1 maps the rooms with its lidar, drives itself between them, and stops for people and objects in its way."
       />
       <div className="flex flex-wrap items-center gap-2">
         <span className="mr-1 text-sm text-muted">Go to</span>

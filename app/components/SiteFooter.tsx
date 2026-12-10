@@ -6,7 +6,7 @@ const columns = [
   {
     title: "Products",
     links: [
-      { href: "/retrofitkit", label: "D1 retrofit kit" },
+      { href: "/retrofitkit", label: "D-1 retrofit kit" },
       { href: "/retrofitkit#reserve", label: "Reserve" },
       { href: "/retrofitkit#faq", label: "FAQ" },
     ],
