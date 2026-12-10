@@ -101,7 +101,7 @@ export default function RetrofitKitPage() {
       <SiteHeader showContact={false} />
 
       {/* Sticky sub-nav */}
-      <div className="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur-0">
+      <div className="sticky top-0 z-20 border-b border-line bg-white">
         <div className="mx-auto flex max-w-site items-center gap-4 px-5 py-1 md:px-8">
           <span className="text-[15px] font-bold">{KIT_NAME}</span>
           <nav aria-label="On this page" className="-mr-5 flex flex-1 overflow-x-auto md:mr-0 md:justify-end">
