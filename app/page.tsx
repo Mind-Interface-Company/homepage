@@ -120,7 +120,7 @@ export default async function HomePage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/headset-photo.jpg"
-              alt="A person wearing a 16-channel EEG headset"
+              alt="A person wearing an orange EEG headset shaped like a helmet, with sensors behind the ear"
               className="block aspect-[3/2] w-full min-w-0 flex-[0_1_440px] rounded-xl bg-raised object-cover"
             />
           </div>
