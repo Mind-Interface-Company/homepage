@@ -68,7 +68,7 @@ const faqs = [
     q: "Why is the founding batch cheaper?",
     a: `The first ${BATCH_SIZE} owners help us shape the product, so we're pricing it close to what it costs us to build. Later batches will cost more.`,
   },
-  { q: "Where do you ship?", a: "[Shipping regions]" },
+  { q: "Where do you ship?", a: "Singapore for now. If you're elsewhere, reserve or get in touch anyway: we'll add regions where there's demand." },
 ];
 
 function Feature({ title, text, video, alt, reverse = false }: { title: string; text: string; video: string; alt: string; reverse?: boolean }) {
@@ -244,7 +244,7 @@ export default function RetrofitKitPage() {
           <div className="flex flex-col gap-3 md:flex-[1_1_380px]">
             <h2 className="h2">It brakes before you hit something</h2>
             <p className="text-[17px] leading-[27px]">
-              Lidar, cameras and ultrasound check every command before it reaches the joystick. If the path isn&apos;t clear, the kit slows or stops, whatever the band asked for.²
+              Lidar, cameras and ultrasound check every command before it reaches the joystick. If the path isn&apos;t clear, the kit slows or stops, whatever the band asked for.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 md:flex-[1_1_520px]">
@@ -262,7 +262,7 @@ export default function RetrofitKitPage() {
           <div className="mx-auto flex max-w-site flex-col gap-8 px-5 py-16 md:flex-row md:gap-14 md:px-8 md:py-[72px]">
             <div className="flex flex-col gap-3 md:flex-[1_1_280px]">
               <h2 className="h2">Specs</h2>
-              <p className="text-[15px] leading-6 text-muted">Target specifications. They may change before shipping.³</p>
+              <p className="text-[15px] leading-6 text-muted">Target specifications. They may change before shipping.²</p>
             </div>
             <div className="min-w-0 md:flex-[2_1_560px]">
               <table className="w-full border-collapse text-[15px] leading-[22px]">
@@ -331,7 +331,6 @@ export default function RetrofitKitPage() {
         <section className="mx-auto max-w-site px-5 pb-12 md:px-8">
           <ol className="flex list-decimal flex-col gap-1.5 border-t border-line pl-[18px] pt-6 text-[13px] leading-5 text-muted">
             <li>{KIT_NAME} is a consumer product. It is not a medical device and is not intended to diagnose, treat or prevent any condition.</li>
-            <li>Sensing has limits. It may not detect [e.g. glass, thin objects, some surfaces in heavy rain]. Stay aware of your surroundings.</li>
             <li>
               {KIT_NAME} is in development. Specifications and timing may change before shipping. Founding batch price {PRICE} (mind control +{EEG_ADDON}),
               limited to {BATCH_SIZE} units, reserved with a {DEPOSIT} deposit.
