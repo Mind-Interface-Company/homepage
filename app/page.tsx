@@ -140,13 +140,13 @@ export default async function HomePage() {
                 Clips over the joystick of a powered chair, scooter or robot. Steer with muscle or brain signals, with sensors that brake for you.
               </p>
             </div>
-            <div className="flex flex-[0_1_260px] flex-col items-start gap-1">
+            <div className="flex flex-[0_1_300px] flex-col items-start gap-1">
               <div className="text-base">
                 <strong>{PRICE}</strong> founding batch price · reserve with a {DEPOSIT} refundable deposit
               </div>
-              <div className="flex gap-4">
-                <Link href="/retrofitkit#reserve" className="link font-bold">Reserve</Link>
-                <Link href="/retrofitkit" className="link">Learn more</Link>
+              <div className="mt-2 flex flex-wrap items-center gap-3">
+                <Link href="/retrofitkit#reserve" className="btn-primary">Reserve</Link>
+                <Link href="/retrofitkit" className="link px-3">Learn more</Link>
               </div>
             </div>
           </div>
