@@ -41,7 +41,9 @@ function ensureTable() {
         currency TEXT,
         paid_at TIMESTAMPTZ,
         refunded_at TIMESTAMPTZ
-      )`.catch((err) => {
+      )`
+      .then(() => sql()`ALTER TABLE reservations ADD COLUMN IF NOT EXISTS livemode BOOLEAN`)
+      .catch((err) => {
       ready = null;
       throw err;
     });
@@ -67,10 +69,10 @@ export async function markPaid(session: Stripe.Checkout.Session) {
   const m = session.metadata ?? {};
   const email = session.customer_details?.email || session.customer_email || m.email || "";
   const rows = await sql()`
-    INSERT INTO reservations (session_id, payment_intent, status, name, email, control, use_with, model, amount, currency, paid_at)
+    INSERT INTO reservations (session_id, payment_intent, status, name, email, control, use_with, model, amount, currency, paid_at, livemode)
     VALUES (${session.id}, ${pi}, 'paid', ${m.name ?? null}, ${email}, ${m.control ?? null}, ${m.use_with ?? null}, ${m.model ?? null},
-            ${session.amount_total ?? null}, ${session.currency ?? null}, now())
-    ON CONFLICT (session_id) DO UPDATE SET status = 'paid', payment_intent = EXCLUDED.payment_intent, paid_at = now()
+            ${session.amount_total ?? null}, ${session.currency ?? null}, now(), ${session.livemode})
+    ON CONFLICT (session_id) DO UPDATE SET status = 'paid', payment_intent = EXCLUDED.payment_intent, paid_at = now(), livemode = EXCLUDED.livemode
       WHERE reservations.status = 'pending'
     RETURNING id`;
   if (!rows.length) return false;
@@ -84,6 +86,7 @@ export async function markPaid(session: Stripe.Checkout.Session) {
       "Use it with": m.use_with ?? "",
       "Make and model": m.model ?? "",
       "Stripe session": session.id,
+      Mode: session.livemode ? "LIVE" : "test (not counted)",
     },
     page: "/retrofitkit",
   });
@@ -95,11 +98,12 @@ export async function markRefunded(paymentIntent: string) {
   await sql()`UPDATE reservations SET status = 'refunded', refunded_at = now() WHERE payment_intent = ${paymentIntent}`;
 }
 
-// Founding-batch units still available. Falls back to the whole batch if the database can't be reached.
+// Founding-batch units still available. Only live-mode payments count; Stripe sandbox
+// (test) payments are recorded but never use up a kit. Falls back to the whole batch if the database can't be reached.
 export async function unitsLeft() {
   try {
     await ensureTable();
-    const rows = await sql()`SELECT count(*)::int AS n FROM reservations WHERE status = 'paid'`;
+    const rows = await sql()`SELECT count(*)::int AS n FROM reservations WHERE status = 'paid' AND livemode IS TRUE`;
     return Math.max(0, BATCH_SIZE - PRE_RESERVED - (rows[0]?.n ?? 0));
   } catch (err) {
     console.error("Could not count reservations:", err);
