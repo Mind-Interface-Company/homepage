@@ -145,7 +145,7 @@ export default async function HomePage() {
                 <strong>{PRICE}</strong> founding batch price · reserve with a {DEPOSIT} refundable deposit
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-3">
-                <Link href="/retrofitkit#reserve" className="btn-primary">Reserve for {DEPOSIT}</Link>
+                <Link href="/retrofitkit#reserve" className="btn-primary">Reserve</Link>
                 <Link href="/retrofitkit" className="link px-3">Learn more</Link>
               </div>
             </div>
