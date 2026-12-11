@@ -5,7 +5,7 @@ import D1Explainer3D from "../components/D1Explainer3D";
 import ReserveForm from "../components/ReserveForm";
 import FitCheckForm from "../components/FitCheckForm";
 import D1NavSim from "../components/D1NavSim";
-import { BATCH_SIZE, DEPOSIT, EEG_ADDON, KIT_NAME, PRICE, SHIPPING_WINDOW, UNITS_LEFT } from "../kit";
+import { BATCH_SIZE, DEPOSIT, EEG_ADDON, KIT_NAME, PRICE, UNITS_LEFT } from "../kit";
 
 export const metadata: Metadata = {
   title: `${KIT_NAME} retrofit kit — Mind Interface Company`,
@@ -38,23 +38,23 @@ const forCarer = [
 
 const specs: [string, string][] = [
   ["Control", `Armband control (included) or mind control (+${EEG_ADDON})`],
-  ["Commands", "[e.g. forward, left, right, stop]"],
+  ["Commands", "Forward, left, right, stop"],
   ["Sensing", "Lidar, cameras, ultrasound"],
-  ["Compatible with", "[Joystick types / chair models]"],
-  ["Installation", "Clamp-on, [time] minutes"],
-  ["Battery", "[Hours] per charge"],
-  ["Weight", "[Weight]"],
-  ["In the box", "Armband, joystick actuator, sensing module, charger, [mounts]"],
+  ["Compatible with", "Any powered wheelchair, confirmed at an in-person assessment"],
+  ["Installation", "Clamp-on, about 10 minutes"],
+  ["Power", "Runs off the wheelchair's own battery, with very little draw"],
+  ["Weight", "Under 1.5 kg, all parts"],
+  ["In the box", "Armband, joystick actuator, sensing module, charger"],
 ];
 
 const faqs = [
   {
     q: "Will it fit mine?",
-    a: "It's designed for standard proportional joysticks. Send us a photo of yours with the fit check above and we'll tell you before you pay anything. If it turns out not to fit, you get a full refund.",
+    a: "It's designed to work with any powered wheelchair. Send us a photo of your joystick with the fit check above, and we'll confirm the fit at an in-person assessment before your kit ships. If it turns out not to fit, you get a full refund.",
   },
   {
     q: "I'm a carer. How involved do I need to be?",
-    a: "Mostly at the start. We help you fit the kit and run a short setup that learns their signals, and you charge it overnight like a phone. After that you only step in if you want to: grab the joystick or press the stop button and D-1 stops driving at once.",
+    a: "Mostly at the start. We help you fit the kit and run a short setup that learns their signals, and it runs off the wheelchair's own battery, so there's nothing extra to plug in. After that you only step in if you want to: grab the joystick or press the stop button and D-1 stops driving at once.",
   },
   {
     q: "Armband or mind control?",
@@ -156,8 +156,7 @@ export default function RetrofitKitPage() {
             </div>
             <ul className="flex w-full flex-col gap-2 border-t border-line pt-4 text-[15px]">
               <li>Deposit fully refundable until your kit ships</li>
-              <li>Estimated shipping {SHIPPING_WINDOW}</li>
-              <li>Fits standard joysticks, no tools or rewiring</li>
+              <li>Fits any powered wheelchair, no tools or rewiring</li>
             </ul>
             <p className="text-[13px] text-muted">{KIT_NAME} is not a medical device.¹</p>
           </div>
