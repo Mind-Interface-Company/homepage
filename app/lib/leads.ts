@@ -5,7 +5,7 @@ import { neon } from "@neondatabase/serverless";
 // and, if configured, Telegram (TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID).
 // Alerts never block or fail a submission: the row is what matters.
 
-export type LeadType = "contact" | "reserve" | "waitlist" | "fit";
+export type LeadType = "contact" | "reserve" | "waitlist" | "fit" | "deposit";
 
 export type Lead = {
   type: LeadType;
@@ -67,6 +67,7 @@ const LABEL: Record<LeadType, string> = {
   reserve: "New D-1 reservation",
   waitlist: "New waitlist signup",
   fit: "New D-1 fit check",
+  deposit: "D-1 deposit paid",
 };
 
 function summary(lead: Lead) {

@@ -57,6 +57,10 @@ export default function SiteFooter() {
         </div>
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-[#34373a] pt-5 text-[13px] text-grey-500">
           <span>© 2026 Tiger and Wolf Pte Ltd, trading as Mind Interface Company. Singapore.</span>
+          <span className="flex gap-5">
+            <Link href="/terms" className="hover:text-white">Terms</Link>
+            <Link href="/refunds" className="hover:text-white">Refund policy</Link>
+          </span>
         </div>
       </div>
     </footer>
