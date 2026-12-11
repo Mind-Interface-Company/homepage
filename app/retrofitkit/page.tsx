@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
@@ -5,7 +6,8 @@ import D1Explainer3D from "../components/D1Explainer3D";
 import ReserveForm from "../components/ReserveForm";
 import FitCheckForm from "../components/FitCheckForm";
 import D1NavSim from "../components/D1NavSim";
-import { BATCH_SIZE, DEPOSIT, EEG_ADDON, KIT_NAME, PRICE, UNITS_LEFT } from "../kit";
+import { BATCH_SIZE, DEPOSIT, EEG_ADDON, KIT_NAME, PRICE } from "../kit";
+import { unitsLeft } from "../lib/reservations";
 
 export const metadata: Metadata = {
   title: `${KIT_NAME} retrofit kit — Mind Interface Company`,
@@ -95,7 +97,11 @@ function Feature({ title, text, video, alt, reverse = false }: { title: string; 
   );
 }
 
-export default function RetrofitKitPage() {
+// Re-check the number of founding-batch kits left at most once a minute.
+export const revalidate = 60;
+
+export default async function RetrofitKitPage() {
+  const left = await unitsLeft();
   return (
     <>
       <SiteHeader showContact={false} />
@@ -145,7 +151,7 @@ export default function RetrofitKitPage() {
             <div className="flex flex-col gap-0.5">
               <div className="text-[26px] font-bold tracking-[-0.01em]">{PRICE}</div>
               <p className="text-[15px] leading-[22px] text-muted">
-                Founding batch price, first {BATCH_SIZE} units only. <strong className="text-ink">{UNITS_LEFT} left.</strong>{" "}
+                Founding batch price, first {BATCH_SIZE} units only. <strong className="text-ink">{left} left.</strong>{" "}
                 Includes armband control; mind control +{EEG_ADDON}.
               </p>
               <p className="text-[15px] leading-[22px] text-muted">Reserve with a {DEPOSIT} deposit. Pay the rest before your kit ships.</p>
@@ -315,15 +321,25 @@ export default function RetrofitKitPage() {
             <h2 className="h2">Reserve a founding-batch kit</h2>
             <p className="inline-flex items-center gap-2 text-[17px] font-bold">
               <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-accent" />
-              {UNITS_LEFT} of {BATCH_SIZE} left
+              {left} of {BATCH_SIZE} left
             </p>
             <p className="text-[17px] leading-[27px]">A {DEPOSIT} deposit holds your kit. Pay the rest of the {PRICE} (+{EEG_ADDON} with mind control) before it ships.</p>
             <p className="text-[15px] leading-6 text-muted">
-              Changed your mind? Ask any time before your kit ships and we refund your deposit in full.
+              Changed your mind? Ask any time before your kit ships and we refund your deposit in full.{" "}
+              <Link href="/refunds" className="link">Refund policy</Link>
             </p>
           </div>
           <div className="min-w-0 md:flex-[1_1_480px]">
-            <ReserveForm />
+            {left > 0 ? (
+              <ReserveForm />
+            ) : (
+              <div className="flex flex-col gap-2 rounded-xl bg-raised p-6">
+                <div className="text-[22px] font-bold">The founding batch is fully reserved</div>
+                <p className="text-base leading-[26px]">
+                  Email <a className="link" href="mailto:jackie@mindinterface.co?subject=D-1%20waitlist">jackie@mindinterface.co</a> to join the waitlist for the next batch.
+                </p>
+              </div>
+            )}
           </div>
         </section>
 
@@ -345,7 +361,7 @@ export default function RetrofitKitPage() {
         <div className="flex items-center justify-between gap-4">
           <div className="text-sm leading-5">
             <div className="font-bold">{KIT_NAME} · {DEPOSIT} deposit</div>
-            <div className="text-muted">{UNITS_LEFT} of {BATCH_SIZE} left</div>
+            <div className="text-muted">{left} of {BATCH_SIZE} left</div>
           </div>
           <a href="#reserve" className="btn-primary">Reserve</a>
         </div>
