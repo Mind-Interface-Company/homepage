@@ -2,6 +2,7 @@ import Link from "next/link";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import ContactForm from "./components/ContactForm";
+import HeadsetCompare from "./components/HeadsetCompare";
 import SignalStrip from "./components/SignalStrip";
 import DemoGallery, { type Demo } from "./components/DemoGallery";
 import { formatDate, getUpdates } from "./lib/updates";
@@ -117,18 +118,8 @@ export default async function HomePage() {
               </p>
               <a href="/#contact" className="link">Work with us on research</a>
             </div>
-            <div className="relative w-full min-w-0 flex-[0_1_440px]">
-              <video
-                src="/how-it-works.mp4"
-                poster="/how-it-works.jpg"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label="Concept: a person in an orange EEG headset controls two robotic hands by thinking"
-                className="block aspect-[3/2] w-full rounded-xl bg-raised object-cover"
-              />
+            <div className="w-full min-w-0 flex-[0_1_440px]">
+              <HeadsetCompare />
             </div>
           </div>
           <SignalStrip />
