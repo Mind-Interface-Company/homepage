@@ -259,7 +259,7 @@ if(!window.THREE){$('status').textContent='The 3D library did not load. Reload t
 const canvas=$('c'),stage=$('stage');
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas,antialias:true});}catch(e){$('status').textContent='This browser could not start 3D graphics.';return;}
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.LinearToneMapping;renderer.toneMappingExposure=1;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 
@@ -393,7 +393,8 @@ const piv=new THREE.Group();piv.position.fromArray(CAD.stick);piv.rotation.order
 [{key:'cap',objs:[G.joystick_unit],ex:[-0.22,0.1,0.18]},{key:'pods',objs:[G.armrest_pod],ex:[0.24,-0.08,0.12]},{key:'hub',objs:[G.back_hub],ex:[0,0.06,-0.32]}].forEach(p=>{p.objs.forEach(o=>{o.userData.home=o.position.clone();o.userData.ex=new THREE.Vector3().fromArray(p.ex);S.g.add(o);});S.K.parts.push(p);});
 S.cap={userData:{pivot:tl}};window.__kitReady=true;if(mode==='scan'){cap=S.cap;if(!demo){select(sel);if(!scan)setStatus('Loading the scanned chair…',false);}}},undefined,function(){if(mode==='scan')setStatus('The kit model did not load. Reload the page to try again.',false);});
 let last=performance.now();
-function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;if(demo)stepDemo(dt);
+let onScreen=true;try{new IntersectionObserver(es=>{onScreen=es[0].isIntersecting;},{threshold:0}).observe(canvas);}catch(e){}
+function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;if(!onScreen||document.hidden){requestAnimationFrame(frame);return;}if(demo)stepDemo(dt);
 tgt.lerp(gt,Math.min(1,dt*6));rad+=(grad-rad)*Math.min(1,dt*6);place();renderer.render(scene,cam);requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 window.__kit={select,startDemo,setMode};

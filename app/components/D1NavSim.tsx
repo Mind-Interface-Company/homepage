@@ -126,7 +126,7 @@ function plan(sx: number, sy: number, gx: number, gy: number, boxes: Box[]): [nu
 function paintPlan(cw: number, ch: number) {
   const c = document.createElement("canvas");
   c.width = cw; c.height = ch;
-  const g = c.getContext("2d")!;
+  const g = c.getContext("2d", { willReadFrequently: true })!;
   const k = cw / W, P = (v: number) => v * k;
   const rr = (r: Rect, rad: number) => { g.beginPath(); g.roundRect(P(r[0]), P(r[1]), P(r[2] - r[0]), P(r[3] - r[1]), P(rad)); };
   const shadow = (blur: number, off: number) => { g.shadowColor = "rgba(30,25,20,0.25)"; g.shadowBlur = P(blur); g.shadowOffsetX = P(off * 0.5); g.shadowOffsetY = P(off); };
@@ -215,7 +215,9 @@ export default function D1NavSim() {
 
   useEffect(() => {
     const canvas = canvasRef.current!;
-    const ctx = canvas.getContext("2d")!;
+    // willReadFrequently keeps this canvas in ordinary memory instead of on the graphics card.
+    // Some Intel graphics flickered and lost the canvas when it lived on the GPU.
+    const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
     let raf = 0, visible = false, lastT = 0;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const s = {
@@ -278,6 +280,7 @@ export default function D1NavSim() {
       bg = paintPlan(canvas.width, canvas.height);
       mapLayer = document.createElement("canvas");
       mapLayer.width = canvas.width; mapLayer.height = canvas.height;
+      mapLayer.getContext("2d", { willReadFrequently: true });
       for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) if (s.mapped[j * GW + i]) markDot(i, j);
     };
     let bg: HTMLCanvasElement | null = null;
@@ -285,12 +288,13 @@ export default function D1NavSim() {
     // the lidar's map is kept on its own layer and only drawn to when a new spot is seen
     const markDot = (i: number, j: number) => {
       if (!mapLayer) return;
-      const m = mapLayer.getContext("2d")!, k = mapLayer.width / W, d = Math.max(1.5, 0.05 * k);
+      const m = mapLayer.getContext("2d", { willReadFrequently: true })!, k = mapLayer.width / W, d = Math.max(1.5, 0.05 * k);
       m.fillStyle = "rgba(255,79,0,0.55)";
       m.fillRect((i + 0.5) * CELL * k - d / 2, (j + 0.5) * CELL * k - d / 2, d, d);
     };
     resize();
     window.addEventListener("resize", resize);
+    canvas.addEventListener("contextrestored", resize);
 
     const onClick = (e: MouseEvent) => {
       const r = canvas.getBoundingClientRect();
@@ -409,6 +413,9 @@ export default function D1NavSim() {
       const k = canvas.width / W;
       const P = (v: number) => v * k;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#fbfbfa";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
       if (bg) ctx.drawImage(bg, 0, 0);
 
       // what the lidar has mapped so far: a light point cloud on the surfaces
@@ -516,7 +523,7 @@ export default function D1NavSim() {
     io.observe(canvas);
     draw();
     raf = requestAnimationFrame(frame);
-    return () => { cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener("resize", resize); canvas.removeEventListener("click", onClick); };
+    return () => { cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener("resize", resize); canvas.removeEventListener("contextrestored", resize); canvas.removeEventListener("click", onClick); };
   }, []);
 
   return (
