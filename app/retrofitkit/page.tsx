@@ -44,7 +44,7 @@ const specs: [string, string][] = [
   ["Installation", "Clamp-on, about 10 minutes"],
   ["Power", "Runs off the wheelchair's own battery, with very little draw"],
   ["Weight", "Under 1.5 kg, all parts"],
-  ["In the box", "Armband, joystick actuator, sensing module, charger"],
+  ["In the box", "Armband and its charger, joystick actuator, sensing module"],
 ];
 
 const faqs = [
