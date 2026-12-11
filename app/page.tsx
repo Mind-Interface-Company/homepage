@@ -5,7 +5,7 @@ import ContactForm from "./components/ContactForm";
 import SignalStrip from "./components/SignalStrip";
 import DemoGallery, { type Demo } from "./components/DemoGallery";
 import { formatDate, getUpdates } from "./lib/updates";
-import { KIT_NAME, PRICE } from "./kit";
+import { DEPOSIT, KIT_NAME, PRICE } from "./kit";
 
 
 const demos: Demo[] = [
@@ -129,9 +129,12 @@ export default async function HomePage() {
 
         <section className="mx-auto max-w-site px-5 pt-16 md:px-8 md:pt-20">
           <div className="flex flex-wrap items-center gap-8 border-t border-line pt-10">
-            <div role="img" aria-label="Product photo placeholder" className="flex aspect-[4/3] w-full items-center justify-center rounded-xl bg-raised sm:w-[280px]">
-              <span className="block h-24 w-24 rounded-full bg-accent" />
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/d1-concept-v3.jpg"
+              alt={`A powered wheelchair fitted with the ${KIT_NAME} kit`}
+              className="block aspect-[4/3] w-full rounded-xl bg-raised object-cover object-[center_45%] sm:w-[280px]"
+            />
             <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-1.5">
               <div className="text-sm text-muted">Our first product</div>
               <h2 className="text-[28px] font-bold leading-[34px] tracking-[-0.015em]">{KIT_NAME} retrofit kit</h2>
@@ -141,13 +144,35 @@ export default async function HomePage() {
             </div>
             <div className="flex flex-[0_1_260px] flex-col items-start gap-1">
               <div className="text-base">
-                <strong>{PRICE}</strong> founding batch price · full refund until it ships
+                <strong>{PRICE}</strong> founding batch price · reserve with a {DEPOSIT} refundable deposit
               </div>
               <div className="flex gap-4">
-                <Link href="/retrofitkit#reserve" className="link font-bold">Pre-order</Link>
+                <Link href="/retrofitkit#reserve" className="link font-bold">Reserve</Link>
                 <Link href="/retrofitkit" className="link">Learn more</Link>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="headgear" className="mt-16 bg-[#07090d] text-white md:mt-20">
+          <div className="mx-auto flex max-w-site flex-col gap-8 px-5 py-14 md:px-8 md:py-20">
+            <div className="flex max-w-[640px] flex-col gap-3">
+              <h2 className="text-[32px] font-bold leading-[38px] tracking-[-0.02em] md:text-[44px] md:leading-[48px]">One headset. Any machine.</h2>
+              <p className="text-[17px] leading-[27px] text-white/70">
+                The same headset that drives a wheelchair can move a robot arm or a humanoid. Think it, and it moves.
+              </p>
+            </div>
+            <video
+              src="/headgear.mp4"
+              poster="/headgear.jpg"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label="Concept: a man in an orange EEG headset sits between robot arms and a humanoid robot that respond to his thoughts"
+              className="block aspect-video w-full rounded-xl bg-black object-cover"
+            />
           </div>
         </section>
 
