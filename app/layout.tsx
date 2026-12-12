@@ -27,7 +27,10 @@ export const metadata: Metadata = {
     title: "Mind Interface Company",
     description: "Thought to text and action.",
     siteName: "Mind Interface Company",
+    type: "website",
+    locale: "en_SG",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
