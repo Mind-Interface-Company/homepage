@@ -44,3 +44,28 @@ export const formatDate = (iso: string, style: "short" | "long" = "long") =>
   iso
     ? new Date(iso + "T00:00:00").toLocaleDateString("en-SG", style === "long" ? { day: "numeric", month: "long", year: "numeric" } : { month: "short", year: "numeric" })
     : "";
+
+// Investor updates (hidden /investors section).
+export type InvestorUpdateMeta = { slug: string; title: string; date: string; summary: string; period: "month" | "year" };
+
+export async function getInvestorUpdates(): Promise<InvestorUpdateMeta[]> {
+  const all = await reader.collections.investorUpdates.all();
+  return all
+    .filter((p) => !p.entry.draft)
+    .map((p) => ({ slug: p.slug, title: p.entry.title, date: p.entry.date ?? "", summary: p.entry.summary ?? "", period: p.entry.period }))
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+}
+
+export async function getInvestorUpdate(slug: string) {
+  const p = await reader.collections.investorUpdates.read(slug);
+  if (!p || p.draft) return null;
+  return {
+    slug,
+    title: p.title,
+    date: p.date ?? "",
+    period: p.period,
+    summary: p.summary ?? "",
+    materials: p.materials.map((m) => ({ label: m.label, url: m.url ?? "", note: m.note })),
+    content: await p.content(),
+  };
+}
