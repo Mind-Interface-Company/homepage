@@ -2,11 +2,13 @@ import Image from "next/image";
 import type { ComponentProps } from "react";
 import PostVideo from "../components/PostVideo";
 import Model3DViewer from "../components/Model3DViewer";
+import YouTubeEmbed from "../components/YouTubeEmbed";
 
 // Components available inside Updates posts (MDX).
 export const mdxComponents = {
   Video: PostVideo,
   Model3D: Model3DViewer,
+  YouTube: YouTubeEmbed,
   img: (props: ComponentProps<"img">) =>
     props.src?.startsWith("/") ? (
       <Image
