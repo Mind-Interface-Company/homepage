@@ -21,6 +21,14 @@ const postComponents = {
       />
     ),
   }),
+  YouTube: block({
+    label: "YouTube video",
+    description: "Paste a YouTube link.",
+    schema: {
+      url: fields.url({ label: "YouTube link", validation: { isRequired: true } }),
+      caption: fields.text({ label: "Caption (optional)" }),
+    },
+  }),
   Model3D: block({
     label: "3D model",
     description: "An interactive 3D model (.glb). Visitors can drag to rotate it.",
