@@ -135,13 +135,13 @@ export default async function RetrofitKitPage() {
         <section id="overview" className="mx-auto flex max-w-site flex-col gap-8 px-5 pb-16 pt-6 md:flex-row md:items-center md:gap-14 md:px-8 md:pb-[72px] md:pt-10">
           <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-raised md:min-w-0 md:max-w-[480px] md:flex-[1_1_480px]">
             <video
-              src="/d1-concept-v3.mp4"
-              poster="/d1-concept-v3.jpg"
+              src="/d1-hero-v4.mp4"
+              poster="/d1-hero-v4.jpg"
               autoPlay
               muted
               loop
               playsInline
-              aria-label="Concept video: a person drives a powered chair fitted with D-1, wearing the headband, from the living room out to the garden"
+              aria-label="Concept video: a person drives a powered chair fitted with D-1, using the headband and the armband, from the living room out to the garden"
               className="h-full w-full object-cover object-[center_40%]"
             />
           </div>
@@ -178,17 +178,23 @@ export default async function RetrofitKitPage() {
               </p>
             </div>
             <Feature
-              title="Steer with muscle or mind"
-              text="Choose armband control, which reads small muscle movements, or mind control, which reads brain signals and needs no movement at all. A short setup learns your signals."
+              title="Steer with a small movement"
+              text="The armband in the box reads small muscle movements in your forearm and turns them into forward, left, right and stop. A short setup learns your signals."
+              video="/d1-loop-armband"
+              alt="Close-up of the D-1 armband on a wrist"
+            />
+            <Feature
+              title="Or with your mind"
+              text={`If you can't move at all, add mind control: a headband that reads brain signals and needs no movement. It's a ${EEG_ADDON} add-on, and you can add it later.`}
               video="/d1-loop-headband"
               alt="Close-up of a man in a wheelchair wearing the mind-control headband"
+              reverse
             />
             <Feature
               title="Clips on. Nothing rewired."
               text="The actuator clamps over the joystick you already have and moves it for you. Take it off and the joystick works exactly as before."
               video="/d1-loop-actuator"
               alt="Close-up of the actuator clamped beside a wheelchair joystick"
-              reverse
             />
           </div>
         </section>
