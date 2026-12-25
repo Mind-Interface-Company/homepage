@@ -135,8 +135,8 @@ export default async function RetrofitKitPage() {
         <section id="overview" className="mx-auto flex max-w-site flex-col gap-8 px-5 pb-16 pt-6 md:flex-row md:items-center md:gap-14 md:px-8 md:pb-[72px] md:pt-10">
           <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-raised md:min-w-0 md:max-w-[480px] md:flex-[1_1_480px]">
             <video
-              src="/d1-hero-v4.mp4"
-              poster="/d1-hero-v4.jpg"
+              src="/d1-hero-v5.mp4"
+              poster="/d1-hero-v5.jpg"
               autoPlay
               muted
               loop
@@ -193,8 +193,8 @@ export default async function RetrofitKitPage() {
             <Feature
               title="Clips on. Nothing rewired."
               text="The actuator clamps over the joystick you already have and moves it for you. Take it off and the joystick works exactly as before."
-              video="/d1-loop-actuator"
-              alt="Close-up of the actuator clamped beside a wheelchair joystick"
+              video="/d1-loop-retrofit"
+              alt="Animation: a wheelchair joystick before and after the D-1 actuator is fitted. The actuator is in development."
             />
           </div>
         </section>
@@ -258,6 +258,19 @@ export default async function RetrofitKitPage() {
             <p className="text-[17px] leading-[27px]">
               Lidar, cameras and ultrasound check every command before it reaches the joystick. If the path isn&apos;t clear, the kit slows or stops, whatever the band asked for.
             </p>
+            <div className="mt-4 aspect-[4/5] w-full max-w-[440px] overflow-hidden rounded-xl bg-line">
+              <video
+                src="/d1-loop-safety.mp4"
+                poster="/d1-loop-safety.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label="Safety simulation: D-1 scans the path with lidar, cameras and ultrasound, then stops before a step"
+                className="h-full w-full object-cover"
+              />
+            </div>
           </div>
           <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 md:flex-[1_1_520px]">
             {safety.map((s) => (
